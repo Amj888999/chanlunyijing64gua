@@ -1,0 +1,2733 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>三级别交易决策系统 - 缠论易经64卦完整版</title>
+    <style>
+        :root {
+            --primary-color: #1a73e8;
+            --secondary-color: #34a853;
+            --danger-color: #ea4335;
+            --warning-color: #fbbc05;
+            --info-color: #4285f4;
+            --orange-color: #fa7b17;
+            --purple-color: #8a2be2;
+            --light-color: #f8f9fa;
+            --dark-color: #202124;
+            --border-radius: 12px;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            color: var(--dark-color);
+            line-height: 1.6;
+            padding: 15px;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 100%;
+            margin: 0 auto;
+        }
+        
+        header {
+            background: linear-gradient(135deg, var(--primary-color), #0d47a1);
+            color: white;
+            padding: 25px;
+            border-radius: var(--border-radius);
+            margin-bottom: 25px;
+            box-shadow: var(--shadow);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0,0 L100,0 L100,100 Z" fill="rgba(255,255,255,0.05)"/></svg>');
+        }
+        
+        h1 {
+            font-size: 1.8rem;
+            margin-bottom: 8px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .subtitle {
+            opacity: 0.9;
+            font-size: 0.95rem;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .stats-bar {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 15px 0;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .stat-item {
+            background: rgba(255, 255, 255, 0.15);
+            padding: 10px 15px;
+            border-radius: 8px;
+            text-align: center;
+            flex: 1;
+            min-width: 110px;
+            backdrop-filter: blur(10px);
+        }
+        
+        .stat-value {
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        
+        .stat-label {
+            font-size: 0.85rem;
+            opacity: 0.9;
+        }
+        
+        .tabs-container {
+            display: flex;
+            background: white;
+            border-radius: var(--border-radius);
+            margin-bottom: 25px;
+            box-shadow: var(--shadow);
+            overflow: hidden;
+            flex-wrap: wrap;
+        }
+        
+        .tab {
+            flex: 1;
+            min-width: 90px;
+            padding: 15px 10px;
+            text-align: center;
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+            font-weight: 500;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            font-size: 0.9rem;
+        }
+        
+        .tab:hover {
+            background: var(--light-color);
+        }
+        
+        .tab.active {
+            border-bottom-color: var(--primary-color);
+            color: var(--primary-color);
+            font-weight: 600;
+            background: rgba(26, 115, 232, 0.05);
+        }
+        
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        .section {
+            background: white;
+            border-radius: var(--border-radius);
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: var(--shadow);
+        }
+        
+        h2 {
+            color: var(--primary-color);
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--light-color);
+        }
+        
+        .selector-group {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+        
+        .selector {
+            position: relative;
+        }
+        
+        .selector label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: 500;
+            color: #555;
+            font-size: 0.9rem;
+        }
+        
+        select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            background: white;
+            color: var(--dark-color);
+            outline: none;
+            transition: var(--transition);
+            appearance: none;
+            background-image: url('data:image/svg+xml;utf8,<svg fill="%231a73e8" height="20" viewBox="0 0 24 24" width="20" xmlns="http://www.w3.org/2000/svg"><path d="M7 10l5 5 5-5z"/></svg>');
+            background-repeat: no-repeat;
+            background-position: right 12px center;
+            background-size: 16px;
+        }
+        
+        select:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(26, 115, 232, 0.1);
+        }
+        
+        .btn {
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 14px 20px;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            width: 100%;
+        }
+        
+        .btn:hover {
+            background: #0d62d9;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(26, 115, 232, 0.2);
+        }
+        
+        .btn-secondary {
+            background: var(--secondary-color);
+        }
+        
+        .btn-secondary:hover {
+            background: #2e8b47;
+        }
+        
+        .btn-warning {
+            background: var(--warning-color);
+        }
+        
+        .btn-warning:hover {
+            background: #e0a800;
+        }
+        
+        .result-box {
+            background: var(--light-color);
+            border-left: 5px solid var(--primary-color);
+            padding: 18px;
+            border-radius: 10px;
+            margin-top: 20px;
+            display: none;
+        }
+        
+        .result-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        
+        .state-code {
+            font-family: 'Courier New', monospace;
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: var(--dark-color);
+        }
+        
+        .color-tag {
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 20px;
+            color: white;
+            font-weight: bold;
+            font-size: 0.85rem;
+            margin-left: 5px;
+        }
+        
+        .green-bg { background: var(--secondary-color); }
+        .red-bg { background: var(--danger-color); }
+        .yellow-bg { background: var(--warning-color); }
+        .orange-bg { background: var(--orange-color); }
+        .blue-bg { background: var(--info-color); }
+        .purple-bg { background: var(--purple-color); }
+        
+        .action-list {
+            list-style: none;
+            margin: 12px 0;
+        }
+        
+        .action-list li {
+            padding: 10px 0;
+            border-bottom: 1px dashed #e0e0e0;
+            display: flex;
+            align-items: flex-start;
+        }
+        
+        .action-list li:before {
+            content: "•";
+            color: var(--primary-color);
+            font-weight: bold;
+            margin-right: 10px;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+        
+        .matrix-container {
+            overflow-x: auto;
+            margin-top: 15px;
+            -webkit-overflow-scrolling: touch;
+        }
+        
+        .matrix {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 2px;
+            min-width: 700px;
+        }
+        
+        .matrix-cell {
+            padding: 12px 6px;
+            text-align: center;
+            border-radius: 6px;
+            font-size: 0.8rem;
+            cursor: pointer;
+            transition: var(--transition);
+            position: relative;
+            border: 1px solid rgba(0,0,0,0.05);
+        }
+        
+        .matrix-cell:hover {
+            transform: scale(1.05);
+            z-index: 2;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .matrix-header {
+            font-weight: bold;
+            background: rgba(26, 115, 232, 0.1);
+            color: var(--primary-color);
+            font-size: 0.85rem;
+        }
+        
+        .matrix-content {
+            font-weight: 500;
+        }
+        
+        .m-state-btn {
+            display: block;
+            width: 100%;
+            padding: 6px 4px;
+            margin: 3px 0;
+            border-radius: 4px;
+            color: white;
+            font-size: 0.75rem;
+            cursor: pointer;
+            border: none;
+            transition: var(--transition);
+        }
+        
+        .m-state-btn:hover {
+            opacity: 0.9;
+            transform: scale(1.05);
+        }
+        
+        .conversion-map {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .conversion-path {
+            background: white;
+            border-radius: 10px;
+            padding: 18px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            border: 1px solid #e0e0e0;
+        }
+        
+        .path-header {
+            font-weight: bold;
+            color: var(--primary-color);
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .state-item {
+            background: var(--light-color);
+            padding: 10px 12px;
+            margin: 6px 0;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: var(--transition);
+            border-left: 4px solid transparent;
+        }
+        
+        .state-item:hover {
+            transform: translateX(5px);
+            border-left-color: var(--primary-color);
+        }
+        
+        .history-controls {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+            margin-bottom: 10px;
+        }
+        
+        .history-btn {
+            padding: 8px 16px;
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            transition: var(--transition);
+        }
+        
+        .history-btn:hover {
+            background: #0d62d9;
+        }
+        
+        .history-btn:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+        }
+        
+        .history-list {
+            max-height: 200px;
+            overflow-y: auto;
+            margin-top: 10px;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 10px;
+            background: #f9f9f9;
+        }
+        
+        .history-item {
+            padding: 8px 12px;
+            border-bottom: 1px solid #eee;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .history-item:hover {
+            background: rgba(26, 115, 232, 0.1);
+        }
+        
+        .history-item.active {
+            background: rgba(26, 115, 232, 0.2);
+            font-weight: bold;
+            border-left: 3px solid var(--primary-color);
+        }
+        
+        .hexagram-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+        
+        .hexagram-item {
+            background: white;
+            border-radius: 8px;
+            padding: 15px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            border: 1px solid #e0e0e0;
+            transition: var(--transition);
+            cursor: pointer;
+        }
+        
+        .hexagram-item:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .hexagram-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+        
+        .hexagram-name {
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+        
+        .hexagram-number {
+            background: var(--primary-color);
+            color: white;
+            padding: 2px 8px;
+            border-radius: 10px;
+            font-size: 0.8rem;
+        }
+        
+        .hexagram-desc {
+            font-size: 0.85rem;
+            color: #666;
+            margin-top: 8px;
+        }
+        
+        .hexagram-relation {
+            font-size: 0.8rem;
+            color: #888;
+            margin-top: 5px;
+            padding-top: 5px;
+            border-top: 1px dashed #eee;
+        }
+        
+        .favorite-item {
+            background: white;
+            border-radius: 10px;
+            padding: 18px;
+            margin-bottom: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            border: 1px solid #e0e0e0;
+            transition: var(--transition);
+        }
+        
+        .favorite-item:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .favorite-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        
+        .favorite-state {
+            font-family: 'Courier New', monospace;
+            font-weight: bold;
+            color: var(--primary-color);
+            font-size: 1rem;
+        }
+        
+        .favorite-date {
+            font-size: 0.8rem;
+            color: #666;
+        }
+        
+        .favorite-notes {
+            color: #555;
+            margin: 8px 0;
+            line-height: 1.5;
+            font-size: 0.9rem;
+        }
+        
+        .favorite-actions {
+            display: flex;
+            gap: 8px;
+            margin-top: 12px;
+        }
+        
+        .btn-small {
+            padding: 6px 10px;
+            font-size: 0.8rem;
+            border-radius: 6px;
+        }
+        
+        .legend {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 15px;
+            justify-content: center;
+        }
+        
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        
+        .legend-color {
+            width: 16px;
+            height: 16px;
+            border-radius: 4px;
+        }
+        
+        .legend-text {
+            font-size: 0.85rem;
+        }
+        
+        .notification {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: var(--primary-color);
+            color: white;
+            padding: 12px 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            z-index: 1000;
+            animation: slideIn 0.3s ease;
+            max-width: 300px;
+        }
+        
+        @keyframes slideIn {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+        
+        .export-options {
+            display: flex;
+            gap: 12px;
+            margin-top: 15px;
+            flex-wrap: wrap;
+        }
+        
+        .btn-export {
+            background: linear-gradient(135deg, #0d47a1, var(--primary-color));
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: var(--transition);
+            font-size: 0.9rem;
+        }
+        
+        .btn-export:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(13, 71, 161, 0.3);
+        }
+        
+        .usage-history {
+            max-height: 300px;
+            overflow-y: auto;
+            margin-top: 15px;
+            -webkit-overflow-scrolling: touch;
+        }
+        
+        .history-record {
+            background: white;
+            border-radius: 8px;
+            padding: 12px;
+            margin: 8px 0;
+            border-left: 4px solid var(--primary-color);
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .history-record-state {
+            font-family: 'Courier New', monospace;
+            font-weight: bold;
+            font-size: 0.95rem;
+        }
+        
+        .history-record-time {
+            color: #666;
+            font-size: 0.8rem;
+        }
+        
+        .monitor-box {
+            background: rgba(26, 115, 232, 0.05);
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 15px;
+            border: 1px solid rgba(26, 115, 232, 0.1);
+        }
+        
+        .operation-type {
+            color: var(--primary-color);
+            font-weight: 600;
+            margin: 15px 0 8px 0;
+            padding-bottom: 5px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        
+        .conversion-rules {
+            margin-top: 20px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            border: 1px solid #e0e0e0;
+        }
+        
+        .rules-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-top: 15px;
+        }
+        
+        .rule-item {
+            padding: 15px;
+            background: white;
+            border-radius: 8px;
+            border-left: 4px solid var(--primary-color);
+        }
+        
+        .rule-title {
+            font-weight: bold;
+            color: var(--primary-color);
+            margin-bottom: 8px;
+            font-size: 0.9rem;
+        }
+        
+        .rule-desc {
+            font-size: 0.85rem;
+            color: #666;
+            margin-top: 5px;
+        }
+        
+        .transition-type {
+            font-size: 0.75rem;
+            color: #888;
+            padding: 2px 8px;
+            background: rgba(0,0,0,0.05);
+            border-radius: 10px;
+            display: inline-block;
+            margin-top: 5px;
+        }
+        
+        @media (max-width: 768px) {
+            .selector-group {
+                grid-template-columns: 1fr;
+            }
+            
+            .tab {
+                min-width: 80px;
+                padding: 12px 8px;
+                font-size: 0.85rem;
+            }
+            
+            .matrix {
+                min-width: 600px;
+            }
+            
+            .conversion-map {
+                grid-template-columns: 1fr;
+            }
+            
+            .stats-bar {
+                flex-direction: column;
+            }
+            
+            .stat-item {
+                min-width: 100%;
+            }
+            
+            .rules-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .hexagram-container {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            h1 {
+                font-size: 1.5rem;
+            }
+            
+            .tab {
+                min-width: 70px;
+                padding: 10px 6px;
+                font-size: 0.8rem;
+            }
+            
+            .section {
+                padding: 15px;
+            }
+            
+            .result-box {
+                padding: 15px;
+            }
+            
+            .favorite-actions {
+                flex-wrap: wrap;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📈 三级别交易决策系统 - 缠论易经64卦完整版</h1>
+            <p class="subtitle">周线(Z) - 日线(R) - 30分钟(M) | 64种状态对应64卦 | 正确转换逻辑</p>
+            
+            <div class="stats-bar">
+                <div class="stat-item">
+                    <div class="stat-value" id="total-queries">0</div>
+                    <div class="stat-label">查询次数</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value" id="favorites-count">0</div>
+                    <div class="stat-label">收藏数量</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value">64</div>
+                    <div class="stat-label">状态/卦数</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value" id="history-count">0</div>
+                    <div class="stat-label">历史记录</div>
+                </div>
+            </div>
+        </header>
+        
+        <div class="tabs-container">
+            <div class="tab active" onclick="switchTab(0)">
+                <span>🔍</span> 状态查询
+            </div>
+            <div class="tab" onclick="switchTab(1)">
+                <span>🔄</span> 转换地图
+            </div>
+            <div class="tab" onclick="switchTab(2)">
+                <span>📜</span> 64卦对应
+            </div>
+            <div class="tab" onclick="switchTab(3)">
+                <span>⭐</span> 我的收藏
+            </div>
+            <div class="tab" onclick="switchTab(4)">
+                <span>📊</span> 使用记录
+            </div>
+        </div>
+        
+        <!-- 标签1: 状态查询 -->
+        <div id="tab-query" class="tab-content active">
+            <div class="section">
+                <h2>状态查询器</h2>
+                <p>选择三个级别的当前状态，获取详细操作建议</p>
+                
+                <div class="selector-group">
+                    <div class="selector">
+                        <label for="select-z">周线级别 (Z)</label>
+                        <select id="select-z">
+                            <option value="0">Z0: 上涨延伸 (1,1)</option>
+                            <option value="1">Z1: 顶分型构造 (1,0)</option>
+                            <option value="2">Z2: 下跌延伸 (-1,1)</option>
+                            <option value="3">Z3: 底分型构造 (-1,0)</option>
+                        </select>
+                    </div>
+                    
+                    <div class="selector">
+                        <label for="select-r">日线级别 (R) - 操作级别</label>
+                        <select id="select-r">
+                            <option value="0">R0: 上涨延伸 (1,1)</option>
+                            <option value="1">R1: 顶分型构造 (1,0)</option>
+                            <option value="2">R2: 下跌延伸 (-1,1)</option>
+                            <option value="3">R3: 底分型构造 (-1,0)</option>
+                        </select>
+                    </div>
+                    
+                    <div class="selector">
+                        <label for="select-m">30分钟级别 (M)</label>
+                        <select id="select-m">
+                            <option value="0">M0: 上涨延伸 (1,1)</option>
+                            <option value="1">M1: 顶分型构造 (1,0)</option>
+                            <option value="2">M2: 下跌延伸 (-1,1)</option>
+                            <option value="3">M3: 底分型构造 (-1,0)</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <button class="btn" onclick="queryState()">
+                    <span>🔍</span> 查询状态详情
+                </button>
+                
+                <div id="result" class="result-box">
+                    <div class="result-header">
+                        <div>
+                            <span class="state-code" id="state-code">Z0-R0-M0</span>
+                            <span class="color-tag green-bg" id="state-color-tag">🟢 做多信号</span>
+                            <span class="color-tag purple-bg" id="hexagram-tag">䷀ 乾卦</span>
+                        </div>
+                        <button class="btn btn-small btn-secondary" onclick="addToFavorites()">
+                            <span>⭐</span> 收藏
+                        </button>
+                    </div>
+                    
+                    <div style="margin: 12px 0; padding: 12px; background: white; border-radius: 8px;">
+                        <strong>状态含义：</strong>
+                        <span id="state-desc">三级别共振上涨</span>
+                        <div style="margin-top: 8px;">
+                            <strong>对应卦象：</strong>
+                            <span id="hexagram-info">乾为天 - 刚健进取</span>
+                        </div>
+                    </div>
+                    
+                    <div class="operation-type">保守型操作</div>
+                    <ul class="action-list" id="conservative-actions"></ul>
+                    
+                    <div class="operation-type">震荡操作型</div>
+                    <ul class="action-list" id="swing-actions"></ul>
+                    
+                    <div class="operation-type">力度比较型</div>
+                    <ul class="action-list" id="momentum-actions"></ul>
+                    
+                    <div class="monitor-box">
+                        <strong>关键监控点：</strong>
+                        <span id="monitor-points">监控30分钟是否出现(1,0)顶分型构造</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="section">
+                <h2>快速查询矩阵</h2>
+                <p>点击任意格子查看状态详情（先找R行，再找Z列，格子内为M状态）</p>
+                
+                <div class="matrix-container">
+                    <div class="matrix" id="matrix"></div>
+                </div>
+                
+                <div class="legend">
+                    <div class="legend-item">
+                        <div class="legend-color green-bg"></div>
+                        <div class="legend-text">🟢 做多/持多 (10个)</div>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-color red-bg"></div>
+                        <div class="legend-text">🔴 做空/持空 (10个)</div>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-color yellow-bg"></div>
+                        <div class="legend-text">🟡 观望/震荡 (27个)</div>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-color orange-bg"></div>
+                        <div class="legend-text">🟠 转向/减仓 (14个)</div>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-color blue-bg"></div>
+                        <div class="legend-text">🔵 反弹/回调 (3个)</div>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-color purple-bg"></div>
+                        <div class="legend-text">🟣 易经64卦</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 标签2: 转换地图 -->
+        <div id="tab-map" class="tab-content">
+            <div class="section">
+                <h2>状态转换地图</h2>
+                
+                <div class="history-controls">
+                    <button class="history-btn" onclick="historyBack()" id="back-btn" disabled>
+                        <span>⬅️</span> 后退
+                    </button>
+                    <button class="history-btn" onclick="historyForward()" id="forward-btn" disabled>
+                        <span>➡️</span> 前进
+                    </button>
+                    <button class="history-btn" onclick="clearHistory()" style="background: var(--danger-color);">
+                        <span>🗑️</span> 清空历史
+                    </button>
+                    <div style="margin-left: auto; display: flex; align-items: center; gap: 5px;">
+                        <span style="font-size: 0.9rem; color: #666;">当前状态：</span>
+                        <span id="current-state-display" style="font-weight:bold;">Z0-R0-M0</span>
+                    </div>
+                </div>
+                
+                <div class="history-list" id="state-history">
+                    <!-- 历史记录将在这里显示 -->
+                </div>
+                
+                <div class="conversion-map">
+                    <div class="conversion-path">
+                        <div class="path-header">
+                            <span>⬅️</span> 可能的前置状态
+                        </div>
+                        <div id="previous-states" style="min-height: 100px;">
+                            <p style="text-align:center; color:#666; padding:20px;">请先在状态查询中选择一个状态</p>
+                        </div>
+                    </div>
+                    
+                    <div class="conversion-path">
+                        <div class="path-header">
+                            <span>📍</span> 当前状态
+                        </div>
+                        <div id="current-state-detail" style="text-align: center; padding: 15px;">
+                            <p style="color:#666;">请先在状态查询中选择一个状态</p>
+                        </div>
+                    </div>
+                    
+                    <div class="conversion-path">
+                        <div class="path-header">
+                            <span>➡️</span> 可能的后续状态
+                        </div>
+                        <div id="next-states" style="min-height: 100px;">
+                            <p style="text-align:center; color:#666; padding:20px;">请先在状态查询中选择一个状态</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="conversion-rules">
+                <h2>📝 正确的笔状态转换规则</h2>
+                <div class="rules-grid">
+                    <div class="rule-item">
+                        <div class="rule-title">上涨延伸中 (1,1) → 顶分型构造 (1,0)</div>
+                        <div>只能转换到顶分型构造</div>
+                        <div class="transition-type">确定性转换</div>
+                        <div class="rule-desc">延伸必有终结，终结的标志是顶分型</div>
+                    </div>
+                    
+                    <div class="rule-item">
+                        <div class="rule-title">顶分型构造中 (1,0) → 两种可能</div>
+                        <div>1. 继续上涨 (1,1) - 分型被破坏</div>
+                        <div>2. 转为下跌 (-1,1) - 分型被确认</div>
+                        <div class="transition-type">选择性转换</div>
+                        <div class="rule-desc">这是市场选择方向的关键节点</div>
+                    </div>
+                    
+                    <div class="rule-item">
+                        <div class="rule-title">下跌延伸中 (-1,1) → 底分型构造 (-1,0)</div>
+                        <div>只能转换到底分型构造</div>
+                        <div class="transition-type">确定性转换</div>
+                        <div class="rule-desc">下跌延伸必有终结，终结的标志是底分型</div>
+                    </div>
+                    
+                    <div class="rule-item">
+                        <div class="rule-title">底分型构造中 (-1,0) → 两种可能</div>
+                        <div>1. 继续下跌 (-1,1) - 分型被破坏</div>
+                        <div>2. 转为上涨 (1,1) - 分型被确认</div>
+                        <div class="transition-type">选择性转换</div>
+                        <div class="rule-desc">这是市场反转的关键节点</div>
+                    </div>
+                </div>
+                
+                <div style="margin-top: 15px; padding: 12px; background: rgba(26, 115, 232, 0.1); border-radius: 8px;">
+                    <strong>转换逻辑说明：</strong>
+                    <ul style="margin-top: 8px; padding-left: 20px; font-size: 0.9rem; color: #555;">
+                        <li>每次转换只能改变一个级别的状态</li>
+                        <li>最小级别(30分钟)变化最快，是预警信号</li>
+                        <li>操作级别(日线)变化决定操作方向</li>
+                        <li>大级别(周线)变化最慢，确认趋势</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 标签3: 64卦对应 -->
+        <div id="tab-hexagrams" class="tab-content">
+            <div class="section">
+                <h2>📜 缠论易经64卦对应表</h2>
+                <p>64种交易状态与易经64卦的对应关系，融合传统文化智慧</p>
+                
+                <div class="hexagram-container" id="hexagram-list">
+                    <!-- 64卦内容将通过JavaScript动态生成 -->
+                </div>
+                
+                <div style="margin-top: 25px; padding: 18px; background: var(--light-color); border-radius: 10px;">
+                    <h3>易经64卦与交易状态对应原理</h3>
+                    <div style="margin: 12px 0; font-size: 0.95rem; line-height: 1.6;">
+                        <p>易经64卦由8个基本卦（八卦）两两组合而成，每个卦象代表一种自然现象和状态变化。这与交易市场的64种状态变化高度契合：</p>
+                        <ul style="margin-top: 10px; padding-left: 20px;">
+                            <li><strong>乾卦 (䷀)</strong> - 对应三级别共振上涨，象征刚健进取</li>
+                            <li><strong>坤卦 (䷁)</strong> - 对应三级别共振下跌，象征柔顺守成</li>
+                            <li><strong>震卦 (䷲)</strong> - 对应底部反转状态，象征雷动复苏</li>
+                            <li><strong>艮卦 (䷳)</strong> - 对应顶部反转状态，象征山止退守</li>
+                            <li><strong>离卦 (䷝)</strong> - 对应上涨中的震荡，象征火明洞察</li>
+                            <li><strong>坎卦 (䷜)</strong> - 对应下跌中的震荡，象征水险谨慎</li>
+                            <li><strong>兑卦 (䷹)</strong> - 对应反弹状态，象征泽悦收获</li>
+                            <li><strong>巽卦 (䷸)</strong> - 对应回调状态，象征风入顺应</li>
+                        </ul>
+                        <p style="margin-top: 12px;">通过卦象的阴阳变化，可以更好理解市场状态转换的深层规律，为交易决策提供传统文化智慧的参考。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 标签4: 我的收藏 -->
+        <div id="tab-favorites" class="tab-content">
+            <div class="section">
+                <h2>⭐ 我的常用状态收藏夹</h2>
+                <p>收藏您最常用的状态组合，添加个人操作笔记</p>
+                
+                <div id="favorites-list" style="margin-top:15px;">
+                    <!-- 收藏项目将通过JavaScript动态生成 -->
+                </div>
+                
+                <div style="margin-top: 25px; padding: 18px; background: var(--light-color); border-radius: 10px;">
+                    <h3>添加新收藏</h3>
+                    <div style="margin: 12px 0;">
+                        <label>状态名称</label>
+                        <input type="text" id="fav-name" placeholder="例如：共振上涨策略" style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 6px; margin-top: 6px; font-size:0.9rem;">
+                    </div>
+                    
+                    <div style="margin: 12px 0;">
+                        <label>状态代码（自动填充）</label>
+                        <input type="text" id="fav-state-code" readonly style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 6px; margin-top: 6px; background: #f5f5f5; font-size:0.9rem;">
+                    </div>
+                    
+                    <div style="margin: 12px 0;">
+                        <label>个人操作笔记</label>
+                        <textarea id="fav-notes" rows="3" placeholder="记录您的个人操作经验、案例、注意事项..." style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 6px; margin-top: 6px; font-size:0.9rem;"></textarea>
+                    </div>
+                    
+                    <button class="btn btn-secondary" onclick="saveFavorite()">
+                        <span>💾</span> 保存到收藏夹
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 标签5: 使用记录 -->
+        <div id="tab-history" class="tab-content">
+            <div class="section">
+                <h2>📊 使用记录</h2>
+                <p>您的状态查询历史记录</p>
+                
+                <div class="usage-history" id="usage-history">
+                    <!-- 使用历史将通过JavaScript动态生成 -->
+                </div>
+                
+                <div style="margin-top: 25px;">
+                    <h3>数据管理</h3>
+                    <div class="export-options">
+                        <button class="btn-export" onclick="exportFavorites()">
+                            <span>⭐</span> 导出收藏夹
+                        </button>
+                        <button class="btn-export" onclick="exportHistory()">
+                            <span>📊</span> 导出使用记录
+                        </button>
+                        <button class="btn-export" onclick="clearAllData()" style="background:linear-gradient(135deg, #ea4335, #c62828);">
+                            <span>🗑️</span> 清空所有数据
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- 通知组件 -->
+    <div id="notification" class="notification" style="display: none;">
+        <span id="notification-icon">🔔</span>
+        <span id="notification-text">通知内容</span>
+    </div>
+
+    <script>
+        // ==================== 完整64种状态数据库 ====================
+        const stateDatabase = {
+            // ==================== 第一类：日线向上笔延伸中 (R=0, 16种状态) ====================
+            "0-0-0": {
+                name: "三级别共振上涨",
+                color: "green",
+                desc: "最强多头趋势，三级别共振上涨",
+                conservative: ["持有多头仓位不动", "监控30分钟状态，若出现(1,0)为未病信号", "当30分钟(1,0)出现且持续影响日线时，开始减仓", "简单止损：跌破5日均线全部离场"],
+                swing: ["主仓位持有多头不动（70%仓位）", "用30%仓位在30分钟级别做短差", "利用30分钟(1,1)→(1,0)→(1,1)的循环做差价", "以30分钟最近一个上涨中枢为震荡基准", "如果30分钟跌破该中枢下轨，最后一次短差不回补"],
+                momentum: ["记录日线这一笔上涨的起点和当前高点", "监控30分钟是否有背驰信号", "当30分钟出现背驰且日线出现(1,0)时，用区间套定位精确卖点", "在30分钟第二类卖点清仓"],
+                monitor: "监控30分钟是否出现(1,0)顶分型构造",
+                hexagram: { name: "乾卦", number: 1, symbol: "䷀", meaning: "刚健进取，自强不息" }
+            },
+            "0-0-1": {
+                name: "上涨中30分钟预警",
+                color: "yellow",
+                desc: "30分钟出现顶分型构造，是日线的未病信号",
+                conservative: ["持仓不动", "监控30分钟(1,0)是否被破坏", "如果30分钟(1,0)被确认转为(-1,1)，则减仓一半", "剩余仓位等日线出现(1,0)再清仓"],
+                swing: ["主仓位不动（80%仓位）", "用20%仓位在30分钟做短差", "以30分钟顶分型高点为止盈点，先卖后买", "如果30分钟跌破顶分型低点，最后一次不回补"],
+                momentum: ["监控30分钟是否形成顶背驰", "如果有顶背驰，在30分钟第一类卖点卖出部分仓位", "剩余仓位等日线出现(1,0)再决定去留"],
+                monitor: "30分钟顶分型是否被破坏",
+                hexagram: { name: "姤卦", number: 44, symbol: "䷫", meaning: "相遇预警，防范风险" }
+            },
+            "0-0-2": {
+                name: "日线欲病信号",
+                color: "orange",
+                desc: "30分钟已转为下跌延伸，是日线的欲病信号",
+                conservative: ["减仓至50%", "监控30分钟(-1,1)是否转为(-1,0)", "如果日线出现(1,0)，再减仓一半", "剩余仓位等30分钟反弹不创新高时清仓"],
+                swing: ["减仓至60%", "用40%仓位在30分钟下跌中做短差（先买后卖）", "以30分钟最近中枢为基准", "如果30分钟反弹回到中枢内，则继续短差", "如果反弹不回到中枢，则最后一次不卖出，完全退出"],
+                momentum: ["比较30分钟这一笔下跌与前一笔下跌的力度", "如果力度减弱，在30分钟第一类买点回补仓位", "如果力度不减，等待日线出现(1,0)再清仓"],
+                monitor: "30分钟下跌力度",
+                hexagram: { name: "遁卦", number: 33, symbol: "䷠", meaning: "退避隐藏，等待时机" }
+            },
+            "0-0-3": {
+                name: "上涨中30分钟反弹信号",
+                color: "yellow",
+                desc: "30分钟出现底分型构造，可能反弹",
+                conservative: ["持仓不动", "监控30分钟是否转为(1,1)", "如果30分钟转为(1,1)，加仓10%", "如果30分钟转为(-1,1)，减仓20%"],
+                swing: ["用20%仓位在30分钟级别做反弹", "以30分钟底分型低点为止损点", "如果30分钟反弹创新高，回补之前减仓的部分", "如果30分钟反弹不创新高，止盈出局"],
+                momentum: ["监控30分钟反弹力度", "如果反弹力度强，在30分钟第二类买点加仓", "如果反弹力度弱，等待日线出现(1,0)信号"],
+                monitor: "30分钟反弹力度",
+                hexagram: { name: "复卦", number: 24, symbol: "䷗", meaning: "反复其道，七日来复" }
+            },
+            
+            "1-0-0": {
+                name: "周线顶部预警",
+                color: "orange",
+                desc: "周线构造顶分型，大级别可能见顶",
+                conservative: ["减仓至60%", "监控周线(1,0)是否确认", "如果周线确认转为(-1,1)，再减仓一半", "如果周线顶分型失败，重新加仓"],
+                swing: ["减仓至70%", "用30%仓位在30分钟级别做短差", "以周线顶分型高点为压力位", "如果日线突破周线顶分型高点，重新满仓", "如果日线被周线压制，继续减仓"],
+                momentum: ["监控周线顶分型的确认情况", "如果周线确认顶分型，在日线第一类卖点清仓", "如果周线顶分型失败，等待日线创新高"],
+                monitor: "周线顶分型确认情况",
+                hexagram: { name: "大过卦", number: 28, symbol: "䷛", meaning: "栋桡之象，危机潜伏" }
+            },
+            "1-0-1": {
+                name: "周线与30分钟共振预警",
+                color: "orange",
+                desc: "30分钟和周线均在构造顶分型，共振风险大",
+                conservative: ["减仓至50%", "监控30分钟(1,0)是否确认", "如果30分钟确认顶分型，再减仓一半", "剩余仓位等日线出现(1,0)清仓"],
+                swing: ["减仓至60%", "用40%仓位做短差", "以30分钟顶分型高点为压力位", "如果突破30分钟顶分型高点，回补部分仓位", "如果跌破30分钟顶分型低点，最后一次不回补"],
+                momentum: ["监控30分钟顶分型的确认", "如果确认，在30分钟第一类卖点卖出大部分仓位", "剩余仓位等日线顶分型确认"],
+                monitor: "30分钟顶分型确认",
+                hexagram: { name: "夬卦", number: 43, symbol: "䷪", meaning: "决断时刻，果断离场" }
+            },
+            "1-0-2": {
+                name: "日线已病信号",
+                color: "red",
+                desc: "30分钟已下跌延伸，周线构造顶分型，日线(1,1)大概率即将转为(1,0)",
+                conservative: ["减仓至30%", "等待30分钟出现(-1,0)反弹", "在30分钟反弹不创新高时清仓", "如果日线转为(1,0)，立即清仓"],
+                swing: ["减仓至40%", "用30%仓位在30分钟下跌中做短差", "以30分钟下跌中枢为基准", "如果反弹不到中枢，最后一次不买入", "如果日线转为(1,0)，清仓所有多头"],
+                momentum: ["监控30分钟是否有底背驰", "如果有底背驰，在30分钟第一类买点回补部分仓位", "如果30分钟反弹不创新高，清仓所有多头"],
+                monitor: "30分钟底背驰信号",
+                hexagram: { name: "剥卦", number: 23, symbol: "䷖", meaning: "剥落衰退，逐步减仓" }
+            },
+            "1-0-3": {
+                name: "上涨中回调观察",
+                color: "yellow",
+                desc: "30分钟构造底分型可能反弹，但周线顶分型压制",
+                conservative: ["持仓不动", "监控30分钟是否转为(1,1)", "如果30分钟转为(1,1)，加仓10%", "如果30分钟转为(-1,1)，减仓30%"],
+                swing: ["用30%仓位做30分钟反弹", "以30分钟底分型低点为止损", "如果反弹突破30分钟压力位，加仓20%", "如果反弹无力，止盈出局"],
+                momentum: ["监控30分钟反弹力度", "如果反弹力度强，在30分钟第二类买点加仓", "如果反弹力度弱，减仓观望"],
+                monitor: "30分钟反弹力度",
+                hexagram: { name: "晋卦", number: 35, symbol: "䷢", meaning: "明出地上，渐进发展" }
+            },
+            
+            "2-0-0": {
+                name: "反弹对待",
+                color: "blue",
+                desc: "周线下跌延伸中，日线上涨视为反弹",
+                conservative: ["轻仓30%参与反弹", "以日线前高为止盈点", "监控周线是否出现(-1,0)", "如果周线出现(-1,0)，可适当加仓", "如果日线出现(1,0)，立即止盈"],
+                swing: ["用40%仓位参与反弹", "以30分钟中枢为震荡区间", "快进快出，不恋战", "一旦30分钟出现(1,0)，立即减仓"],
+                momentum: ["监控日线反弹力度", "如果反弹力度强，可适当延长持有时间", "如果反弹力度弱，在日线第一类卖点止盈"],
+                monitor: "周线是否出现(-1,0)",
+                hexagram: { name: "明夷卦", number: 36, symbol: "䷣", meaning: "明入地中，韬光养晦" }
+            },
+            "2-0-1": {
+                name: "反弹谨慎",
+                color: "yellow",
+                desc: "30分钟顶分型构造，日线反弹可能结束",
+                conservative: ["减仓至20%", "监控30分钟(1,0)是否确认", "如果确认，清仓所有多头", "如果30分钟顶分型失败，可持有剩余仓位"],
+                swing: ["减仓至30%", "用20%仓位做短差", "以30分钟顶分型高点为止盈点", "如果跌破30分钟顶分型低点，清仓"],
+                momentum: ["监控30分钟顶分型的确认", "如果确认，立即清仓所有多头", "如果失败，可持有观察"],
+                monitor: "30分钟顶分型确认",
+                hexagram: { name: "旅卦", number: 56, symbol: "䷷", meaning: "旅途小心，谨慎前行" }
+            },
+            "2-0-2": {
+                name: "反弹结束",
+                color: "red",
+                desc: "30分钟已下跌延伸，日线反弹大概率结束",
+                conservative: ["立即清仓所有多头", "空仓观望", "等待日线出现(1,0)确认"],
+                swing: ["清仓所有多头", "可轻仓在30分钟做空（如有做空机制）", "以30分钟下跌中枢为基准", "快进快出，不恋战"],
+                momentum: ["清仓所有多头", "等待日线确认下跌趋势", "寻找做空机会"],
+                monitor: "日线下跌确认",
+                hexagram: { name: "困卦", number: 47, symbol: "䷮", meaning: "泽无水困，受制于人" }
+            },
+            "2-0-3": {
+                name: "反弹观察",
+                color: "blue",
+                desc: "30分钟构造底分型可能小反弹，但周线下跌趋势强",
+                conservative: ["轻仓20%尝试反弹", "以30分钟底分型低点为严格止损", "如果30分钟转为(1,1)，可持有", "如果30分钟转为(-1,1)，立即止损"],
+                swing: ["用30%仓位尝试反弹", "快进快出，不恋战", "以30分钟压力位为止盈点", "一旦30分钟出现(1,0)，立即止盈"],
+                momentum: ["监控30分钟反弹力度", "如果反弹力度强，可适当延长持有时间", "如果反弹力度弱，立即止损"],
+                monitor: "30分钟反弹力度",
+                hexagram: { name: "解卦", number: 40, symbol: "䷧", meaning: "雷雨作解，困境缓解" }
+            },
+            
+            "3-0-0": {
+                name: "潜在反转",
+                color: "green",
+                desc: "周线构造底分型，可能见底",
+                conservative: ["建仓50%", "监控周线底分型是否确认", "如果周线确认转为(1,1)，加仓至80%", "如果周线底分型失败，减仓至30%"],
+                swing: ["建仓60%", "用40%仓位在30分钟做短差", "以周线底分型低点为支撑", "如果日线突破重要压力位，加仓"],
+                momentum: ["监控周线底分型的确认", "如果确认，在日线第二类买点加仓", "如果失败，减仓观望"],
+                monitor: "周线底分型确认",
+                hexagram: { name: "屯卦", number: 3, symbol: "䷂", meaning: "云雷屯聚，始生艰难" }
+            },
+            "3-0-1": {
+                name: "反转观察",
+                color: "yellow",
+                desc: "30分钟顶分型构造可能回调，但周线底分型提供支撑",
+                conservative: ["持仓不动", "监控30分钟(1,0)是否确认", "如果确认，减仓30%", "如果30分钟顶分型失败，加仓20%"],
+                swing: ["用30%仓位在30分钟做短差", "以30分钟顶分型高点为压力位", "如果突破压力位，回补仓位", "如果跌破支撑位，减仓"],
+                momentum: ["监控30分钟顶分型的处理", "如果顶分型被破坏，在30分钟第二类买点加仓", "如果顶分型确认，减仓观望"],
+                monitor: "30分钟顶分型处理",
+                hexagram: { name: "蒙卦", number: 4, symbol: "䷃", meaning: "山下出泉，启蒙等待" }
+            },
+            "3-0-2": {
+                name: "回调确认",
+                color: "orange",
+                desc: "30分钟下跌延伸，日线上涨可能回调",
+                conservative: ["减仓至40%", "等待30分钟出现(-1,0)", "在30分钟第一类买点回补部分仓位", "如果日线转为(1,0)，再减仓一半"],
+                swing: ["减仓至50%", "用30%仓位在30分钟下跌中做短差", "以30分钟下跌中枢为基准", "如果30分钟出现底背驰，回补仓位"],
+                momentum: ["监控30分钟是否有底背驰", "如果有底背驰，在30分钟第一类买点回补大部分仓位", "如果30分钟反弹不创新高，减仓"],
+                monitor: "30分钟底背驰",
+                hexagram: { name: "讼卦", number: 6, symbol: "䷅", meaning: "天水违行，争议调整" }
+            },
+            "3-0-3": {
+                name: "筑底过程",
+                color: "green",
+                desc: "30分钟和周线均构造底分型，共振见底概率大",
+                conservative: ["持仓不动", "监控30分钟是否转为(1,1)", "如果转为(1,1)，加仓20%", "如果转为(-1,1)，减仓30%"],
+                swing: ["用40%仓位在30分钟做短差", "以30分钟底分型低点为支撑", "如果30分钟转为(1,1)，加仓", "如果30分钟转为(-1,1)，减仓"],
+                momentum: ["监控30分钟底分型的确认", "如果确认，在30分钟第二类买点加仓", "如果失败，减仓观望"],
+                monitor: "30分钟底分型确认",
+                hexagram: { name: "比卦", number: 8, symbol: "䷇", meaning: "水地亲比，团结互助" }
+            },
+            
+            // ==================== 第二类：日线向下笔延伸中 (R=2, 16种状态) ====================
+            "0-2-0": {
+                name: "回调对待",
+                color: "blue",
+                desc: "周线上涨延伸中，日线下跌视为回调",
+                conservative: ["轻仓30%做空或空仓等待", "以日线前低为支撑位", "监控周线是否出现(1,0)", "如果周线出现(1,0)，可适当加空", "如果日线出现(-1,0)，立即平空"],
+                swing: ["用40%仓位做空", "以30分钟中枢为震荡区间", "快进快出，不恋战", "一旦日线出现(-1,0)，立即平空"],
+                momentum: ["监控日线下跌力度", "如果下跌力度强，可适当延长持有时间", "如果下跌力度弱，在日线第一类买点平空"],
+                monitor: "周线是否出现(1,0)",
+                hexagram: { name: "小畜卦", number: 9, symbol: "䷈", meaning: "风行天上，小有积蓄" }
+            },
+            "0-2-1": {
+                name: "回调观察",
+                color: "yellow",
+                desc: "30分钟顶分型构造可能反弹，但日线下跌可能延续",
+                conservative: ["减空仓至20%", "监控30分钟(1,0)是否确认", "如果确认，平空所有仓位", "如果30分钟顶分型失败，可持有剩余空仓"],
+                swing: ["减空仓至30%", "用20%仓位做短差", "以30分钟顶分型高点为压力位", "如果突破30分钟顶分型高点，平空"],
+                momentum: ["监控30分钟顶分型的确认", "如果确认，立即平空所有仓位", "如果失败，可持有观察"],
+                monitor: "30分钟顶分型确认",
+                hexagram: { name: "履卦", number: 10, symbol: "䷉", meaning: "天泽履礼，谨慎行动" }
+            },
+            "0-2-2": {
+                name: "回调延续",
+                color: "orange",
+                desc: "30分钟下跌延伸，日线下跌可能持续",
+                conservative: ["轻仓30%做空", "以周线支撑位为目标位", "监控日线是否出现(-1,0)", "如果出现(-1,0)，立即平空", "如果30分钟出现(-1,0)，减半仓"],
+                swing: ["用40%仓位做空", "以30分钟下跌中枢为基准", "快进快出，不恋战", "一旦30分钟出现(-1,0)，立即减仓"],
+                momentum: ["监控30分钟下跌力度", "如果力度减弱，在30分钟第一类买点平空", "如果力度不减，继续持有"],
+                monitor: "30分钟下跌力度",
+                hexagram: { name: "泰卦", number: 11, symbol: "䷊", meaning: "天地交泰，小往大来" }
+            },
+            "0-2-3": {
+                name: "回调止跌",
+                color: "green",
+                desc: "30分钟构造底分型，日线下跌可能结束",
+                conservative: ["平空所有仓位", "轻仓30%做多", "以30分钟底分型低点为止损", "如果30分钟转为(1,1)，加仓", "如果30分钟转为(-1,1)，止损"],
+                swing: ["平空所有仓位", "用40%仓位做多", "以30分钟底分型低点为严格止损", "如果突破压力位，加仓"],
+                momentum: ["平空所有仓位", "监控30分钟底分型的确认", "如果确认，在30分钟第二类买点做多"],
+                monitor: "30分钟底分型的确认",
+                hexagram: { name: "否卦", number: 12, symbol: "䷋", meaning: "天地不交，否极泰来" }
+            },
+            
+            "1-2-0": {
+                name: "下跌加速",
+                color: "orange",
+                desc: "周线构造顶分型，可能见顶",
+                conservative: ["建空仓50%", "监控周线顶分型是否确认", "如果周线确认转为(-1,1)，加空至80%", "如果周线顶分型失败，平空一半"],
+                swing: ["建空仓60%", "用40%仓位在30分钟做短差", "以周线顶分型高点为压力位", "如果日线突破压力位，平空"],
+                momentum: ["监控周线顶分型的确认", "如果确认，在日线第二类卖点加空", "如果失败，平空观望"],
+                monitor: "周线顶分型确认",
+                hexagram: { name: "同人卦", number: 13, symbol: "䷌", meaning: "天火同人，众志成城" }
+            },
+            "1-2-1": {
+                name: "下跌中继",
+                color: "yellow",
+                desc: "30分钟顶分型构造可能反弹，但周线顶分型压制",
+                conservative: ["持空不动", "监控30分钟(1,0)是否确认", "如果确认，在30分钟反弹高点加空10%", "如果30分钟顶分型失败，减空20%"],
+                swing: ["用30%仓位在30分钟做短差", "以30分钟顶分型高点为压力位", "如果反弹到压力位，加空", "如果突破压力位，减空"],
+                momentum: ["监控30分钟顶分型的处理", "如果顶分型被破坏，在30分钟第二类卖点加空", "如果顶分型确认，持空观望"],
+                monitor: "30分钟顶分型处理",
+                hexagram: { name: "大有卦", number: 14, symbol: "䷍", meaning: "火天大有，丰富收获" }
+            },
+            "1-2-2": {
+                name: "共振下跌",
+                color: "red",
+                desc: "30分钟和日线均下跌延伸，周线顶分型构造",
+                conservative: ["持空不动", "监控日线是否出现(-1,0)", "如果出现(-1,0)，平空一半", "如果30分钟出现(-1,0)，减空30%"],
+                swing: ["持空70%仓位不动", "用30%仓位在30分钟做短差", "以30分钟下跌中枢为基准", "如果30分钟出现底背驰，减空"],
+                momentum: ["监控30分钟是否有底背驰", "如果有底背驰，在30分钟第一类买点平空部分仓位", "如果30分钟反弹不创新低，继续持空"],
+                monitor: "30分钟底背驰",
+                hexagram: { name: "谦卦", number: 15, symbol: "䷎", meaning: "地山谦逊，低调行事" }
+            },
+            "1-2-3": {
+                name: "下跌减缓",
+                color: "yellow",
+                desc: "30分钟构造底分型，日线下跌可能结束",
+                conservative: ["平空一半仓位", "监控30分钟是否转为(1,1)", "如果转为(1,1)，再平空一半", "如果转为(-1,1)，回补部分空仓"],
+                swing: ["平空40%仓位", "用30%仓位做短差", "以30分钟底分型低点为支撑", "如果跌破支撑位，加空"],
+                momentum: ["监控30分钟底分型的确认", "如果确认，在30分钟第二类买点平空", "如果失败，回补空仓"],
+                monitor: "30分钟底分型确认",
+                hexagram: { name: "豫卦", number: 16, symbol: "䷏", meaning: "雷地豫悦，预备等待" }
+            },
+            
+            "2-2-0": {
+                name: "三级别共振下跌（忽略反弹）",
+                color: "red",
+                desc: "三级别共振下跌，但30分钟上涨反弹",
+                conservative: ["持空不动", "监控30分钟反弹力度", "如果30分钟反弹无力，加空10%", "如果日线出现(-1,0)，平空一半"],
+                swing: ["持空70%仓位不动", "用30%仓位在30分钟做短差", "以30分钟反弹高点为压力位", "如果突破压力位，减空"],
+                momentum: ["监控30分钟反弹力度", "如果反弹力度弱，在30分钟第一类卖点加空", "如果反弹力度强，减空观望"],
+                monitor: "30分钟反弹力度",
+                hexagram: { name: "随卦", number: 17, symbol: "䷐", meaning: "泽雷随从，顺应时势" }
+            },
+            "2-2-1": {
+                name: "下跌中30分钟预警",
+                color: "yellow",
+                desc: "30分钟出现顶分型构造，可能反弹，是日线的未病信号",
+                conservative: ["持空不动", "监控30分钟(1,0)是否确认", "如果确认，平空30%", "如果30分钟顶分型失败，加空10%"],
+                swing: ["用30%仓位做短差", "以30分钟顶分型高点为压力位", "如果反弹到压力位，加空", "如果突破压力位，平空"],
+                momentum: ["监控30分钟顶分型的处理", "如果顶分型被破坏，在30分钟第二类卖点加空", "如果顶分型确认，平空部分仓位"],
+                monitor: "30分钟顶分型处理",
+                hexagram: { name: "蛊卦", number: 18, symbol: "䷑", meaning: "山风蛊惑，整治腐败" }
+            },
+            "2-2-2": {
+                name: "三级别共振下跌（最强空头）",
+                color: "red",
+                desc: "三级别共振下跌，最强空头趋势",
+                conservative: ["持空不动", "监控30分钟是否出现(-1,0)", "当30分钟(-1,0)出现且持续影响日线时，开始平空", "简单止损：突破5日均线全部平仓"],
+                swing: ["主仓位持空不动（70%仓位）", "用30%仓位在30分钟级别做短差", "利用30分钟(-1,1)→(-1,0)→(-1,1)的循环做差价", "以30分钟最近一个下跌中枢为震荡基准", "如果30分钟突破该中枢上轨，最后一次短差不回补"],
+                momentum: ["记录日线这一笔下跌的起点和当前低点", "监控30分钟是否有底背驰信号", "当30分钟出现底背驰且日线出现(-1,0)时，用区间套定位精确买点", "在30分钟第二类买点平空并反手做多（或至少平空）"],
+                monitor: "30分钟是否出现(-1,0)",
+                hexagram: { name: "临卦", number: 19, symbol: "䷒", meaning: "地泽临观，监督管理" }
+            },
+            "2-2-3": {
+                name: "日线欲病信号",
+                color: "orange",
+                desc: "30分钟出现底分型构造，是日线的欲病信号",
+                conservative: ["平空一半仓位", "监控30分钟底分型是否确认", "如果确认，再平空一半", "如果30分钟转为(-1,1)，回补部分空仓"],
+                swing: ["平空40%仓位", "用30%仓位做短差", "以30分钟底分型低点为支撑", "如果跌破支撑位，加空"],
+                momentum: ["监控30分钟底分型的确认", "如果确认，在30分钟第二类买点平空", "如果失败，回补空仓"],
+                monitor: "30分钟底分型确认",
+                hexagram: { name: "观卦", number: 20, symbol: "䷓", meaning: "风行地上，观察审视" }
+            },
+            
+            "3-2-0": {
+                name: "下跌尾声",
+                color: "orange",
+                desc: "周线构造底分型，可能见底",
+                conservative: ["平空一半仓位", "监控周线底分型是否确认", "如果确认，平空所有仓位并做多30%", "如果周线底分型失败，回补空仓"],
+                swing: ["平空60%仓位", "用40%仓位做短差", "以周线底分型低点为支撑", "如果日线突破压力位，做多"],
+                momentum: ["监控周线底分型的确认", "如果确认，在日线第二类买点平空并做多", "如果失败，继续持空"],
+                monitor: "周线底分型确认",
+                hexagram: { name: "噬嗑卦", number: 21, symbol: "䷔", meaning: "火雷噬嗑，咬合突破" }
+            },
+            "3-2-1": {
+                name: "下跌观察",
+                color: "yellow",
+                desc: "30分钟顶分型构造可能反弹，周线底分型提供支撑",
+                conservative: ["平空所有仓位", "轻仓30%做多", "以30分钟顶分型高点为压力位", "如果突破压力位，加仓", "如果跌破支撑位，止损"],
+                swing: ["平空所有仓位", "用40%仓位做多", "以30分钟顶分型高点为严格止损", "如果突破压力位，加仓"],
+                momentum: ["平空所有仓位", "监控30分钟顶分型的处理", "如果顶分型被破坏，在30分钟第二类买点做多"],
+                monitor: "30分钟顶分型处理",
+                hexagram: { name: "贲卦", number: 22, symbol: "䷕", meaning: "山火贲饰，修饰美化" }
+            },
+            "3-2-2": {
+                name: "最后一跌",
+                color: "red",
+                desc: "30分钟下跌延伸，但周线底分型未破坏",
+                conservative: ["轻仓30%持空", "监控30分钟是否有底背驰", "如果有底背驰，立即平空", "如果日线出现(-1,0)，平空一半"],
+                swing: ["轻仓40%持空", "用30%仓位做短差", "以30分钟下跌中枢为基准", "如果30分钟出现底背驰，立即平空"],
+                momentum: ["监控30分钟是否有底背驰", "如果有底背驰，在30分钟第一类买点平空", "如果30分钟反弹不创新低，继续持空"],
+                monitor: "30分钟底背驰",
+                hexagram: { name: "无妄卦", number: 25, symbol: "䷘", meaning: "天下雷行，无妄之灾" }
+            },
+            "3-2-3": {
+                name: "筑底过程",
+                color: "green",
+                desc: "30分钟和周线均构造底分型，共振见底概率大",
+                conservative: ["平空所有仓位", "建仓50%做多", "以周线底分型低点为止损", "如果日线转为(1,1)，加仓"],
+                swing: ["平空所有仓位", "建仓60%做多", "用40%仓位做短差", "以30分钟底分型低点为严格止损"],
+                momentum: ["平空所有仓位", "监控30分钟底分型的确认", "如果确认，在30分钟第二类买点做多"],
+                monitor: "30分钟底分型确认",
+                hexagram: { name: "大畜卦", number: 26, symbol: "䷙", meaning: "山天大畜，积蓄力量" }
+            },
+            
+            // ==================== 第三类：日线顶分型构造中 (R=1, 16种状态) ====================
+            "0-1-0": {
+                name: "上涨中继可能",
+                color: "yellow",
+                desc: "周线上涨延伸，日线顶分型可能被破坏继续上涨",
+                conservative: ["减仓至50%，兑现成本，留下利润", "等待市场选择方向", "如果日线继续(1,1)，持有剩余仓位", "如果日线转为(-1,1)，在30分钟反弹不创新高时清仓", "简单方法：跌破10日均线全部离场"],
+                swing: ["分析日线(1,1)到(1,0)对应的30分钟走势类型", "以30分钟上涨最后一个中枢为震荡区间基准", "围绕该中枢做短差（先卖后买）", "如果震荡在区间内（强震荡），继续短差", "如果跌破区间下轨（弱震荡），最后一次不回补", "如果突破区间上轨，持有不动"],
+                momentum: ["等待市场选择方向", "如果选择(1,1)继续上涨：记录(1,0)前一段(1,1)为A段，记录(1,0)后一段(1,1)为B段，比较A段和B段的力度", "如果B段力度<A段，在30分钟上用区间套定位精确高点", "如果选择(-1,1)转为下跌：在30分钟反弹不创新高时清仓"],
+                monitor: "市场方向选择",
+                hexagram: { name: "颐卦", number: 27, symbol: "䷚", meaning: "山雷颐养，自求口实" }
+            },
+            "0-1-1": {
+                name: "顶分型共振",
+                color: "orange",
+                desc: "30分钟也在构造顶分型，日线顶分型可能确认",
+                conservative: ["减仓至40%", "监控30分钟顶分型是否确认", "如果确认，再减仓一半", "如果30分钟顶分型失败，回补部分仓位"],
+                swing: ["减仓至50%", "用30%仓位做短差", "以30分钟顶分型高点为压力位", "如果突破压力位，回补仓位", "如果跌破支撑位，减仓"],
+                momentum: ["监控30分钟顶分型的处理", "如果顶分型确认，在30分钟第一类卖点卖出大部分仓位", "如果顶分型失败，持有观察"],
+                monitor: "30分钟顶分型处理",
+                hexagram: { name: "大过卦", number: 28, symbol: "䷛", meaning: "泽风大过，过度冒险" }
+            },
+            "0-1-2": {
+                name: "转向下跌可能",
+                color: "red",
+                desc: "30分钟已下跌延伸，日线顶分型可能确认转为(-1,1)",
+                conservative: ["减仓至30%", "等待30分钟出现(-1,0)反弹", "在30分钟反弹不创新高时清仓", "如果日线转为(1,0)确认，立即清仓"],
+                swing: ["减仓至40%", "用30%仓位在30分钟下跌中做短差", "以30分钟下跌中枢为基准", "如果反弹不到中枢，最后一次不买入", "如果日线转为(1,0)确认，清仓所有多头"],
+                momentum: ["监控30分钟是否有底背驰", "如果有底背驰，在30分钟第一类买点回补部分仓位", "如果30分钟反弹不创新高，清仓所有多头"],
+                monitor: "30分钟底背驰",
+                hexagram: { name: "坎卦", number: 29, symbol: "䷜", meaning: "习坎重重，险阻重重" }
+            },
+            "0-1-3": {
+                name: "回调止跌",
+                color: "yellow",
+                desc: "30分钟构造底分型，可能反弹",
+                conservative: ["轻仓30%尝试做多", "以30分钟底分型低点为严格止损", "如果30分钟转为(1,1)，加仓20%", "如果30分钟转为(-1,1)，立即止损"],
+                swing: ["用40%仓位尝试做多", "快进快出，不恋战", "以30分钟压力位为止盈点", "一旦30分钟出现(1,0)，立即止盈"],
+                momentum: ["监控30分钟反弹力度", "如果反弹力度强，可适当延长持有时间", "如果反弹力度弱，立即止损"],
+                monitor: "30分钟反弹力度",
+                hexagram: { name: "离卦", number: 30, symbol: "䷝", meaning: "明两作离，依附光明" }
+            },
+            
+            "1-1-0": {
+                name: "共振顶风险",
+                color: "orange",
+                desc: "周线也在构造顶分型，共振见顶风险大",
+                conservative: ["减仓至30%", "监控周线和日线顶分型的确认", "如果周线确认顶分型，清仓", "如果30分钟强势突破，可持有剩余仓位"],
+                swing: ["减仓至40%", "用30%仓位做短差", "以30分钟上涨最后一个中枢为基准", "如果跌破中枢下轨，最后一次不回补", "如果突破中枢上轨，持有不动"],
+                momentum: ["监控周线顶分型的确认", "如果确认，在30分钟第一类卖点清仓", "如果失败，等待日线选择方向"],
+                monitor: "周线顶分型确认",
+                hexagram: { name: "咸卦", number: 31, symbol: "䷞", meaning: "山泽通气，感应互动" }
+            },
+            "1-1-1": {
+                name: "强烈见顶信号",
+                color: "red",
+                desc: "三个级别均构造顶分型，共振强烈",
+                conservative: ["清仓所有多头仓位", "空仓观望", "等待市场选择方向", "如果三个级别顶分型都失败，再考虑入场"],
+                swing: ["清仓所有多头仓位", "不建议做任何短差操作", "等待市场明确方向"],
+                momentum: ["清仓所有多头仓位", "等待市场选择方向", "如果下跌确认，可考虑做空"],
+                monitor: "市场方向选择",
+                hexagram: { name: "恒卦", number: 32, symbol: "䷟", meaning: "雷风恒久，持久不变" }
+            },
+            "1-1-2": {
+                name: "下跌确认",
+                color: "red",
+                desc: "30分钟已下跌延伸，日线和周线顶分型可能确认下跌",
+                conservative: ["立即清仓所有多头", "空仓观望", "等待日线确认下跌趋势", "如果日线转为(-1,1)确认，可考虑做空"],
+                swing: ["清仓所有多头", "可轻仓在30分钟做空（如有做空机制）", "以30分钟下跌中枢为基准", "快进快出，不恋战"],
+                momentum: ["清仓所有多头", "等待日线确认下跌趋势", "在日线第二类卖点做空"],
+                monitor: "日线下跌确认",
+                hexagram: { name: "遯卦", number: 33, symbol: "䷠", meaning: "天山遯藏，退避隐藏" }
+            },
+            "1-1-3": {
+                name: "方向不明",
+                color: "yellow",
+                desc: "30分钟底分型构造可能反弹，但日线和周线顶分型压制",
+                conservative: ["轻仓20%或空仓观望", "监控30分钟底分型是否确认", "如果确认，可轻仓做多", "如果30分钟转为(-1,1)，继续空仓"],
+                swing: ["空仓观望", "如果要做，只能用10%仓位轻仓尝试", "快进快出，严格止损"],
+                momentum: ["空仓观望", "等待市场选择明确方向", "方向明确后再入场"],
+                monitor: "市场方向选择",
+                hexagram: { name: "大壮卦", number: 34, symbol: "䷡", meaning: "雷天大壮，强盛壮大" }
+            },
+            
+            "2-1-0": {
+                name: "反弹结束可能",
+                color: "orange",
+                desc: "周线下跌延伸，日线顶分型可能确认反弹结束",
+                conservative: ["减仓至30%", "监控日线顶分型是否确认", "如果确认，清仓所有多头", "如果30分钟强势突破，可持有剩余仓位"],
+                swing: ["减仓至40%", "用30%仓位做短差", "以30分钟上涨最后一个中枢为基准", "如果跌破中枢下轨，最后一次不回补", "如果突破中枢上轨，持有不动"],
+                momentum: ["监控日线顶分型的确认", "如果确认，在30分钟第一类卖点清仓", "如果失败，等待市场选择方向"],
+                monitor: "日线顶分型确认",
+                hexagram: { name: "晋卦", number: 35, symbol: "䷢", meaning: "火地晋升，明出地上" }
+            },
+            "2-1-1": {
+                name: "反弹衰竭",
+                color: "red",
+                desc: "30分钟也构造顶分型，反弹可能结束",
+                conservative: ["清仓所有多头仓位", "空仓观望", "等待市场选择方向", "如果日线顶分型失败，再考虑入场"],
+                swing: ["清仓所有多头仓位", "不建议做任何短差操作", "等待市场明确方向"],
+                momentum: ["清仓所有多头仓位", "等待市场选择方向", "如果下跌确认，可考虑做空"],
+                monitor: "市场方向选择",
+                hexagram: { name: "明夷卦", number: 36, symbol: "䷣", meaning: "地火明夷，光明受伤" }
+            },
+            "2-1-2": {
+                name: "继续下跌",
+                color: "red",
+                desc: "30分钟已下跌延伸，日线顶分型确认下跌概率大",
+                conservative: ["立即清仓所有多头", "空仓观望", "等待日线确认下跌趋势", "如果日线转为(-1,1)确认，可考虑做空"],
+                swing: ["清仓所有多头", "可轻仓在30分钟做空（如有做空机制）", "以30分钟下跌中枢为基准", "快进快出，不恋战"],
+                momentum: ["清仓所有多头", "等待日线确认下跌趋势", "在日线第二类卖点做空"],
+                monitor: "日线下跌确认",
+                hexagram: { name: "家人卦", number: 37, symbol: "䷤", meaning: "风火家人，内部团结" }
+            },
+            "2-1-3": {
+                name: "下跌中继",
+                color: "blue",
+                desc: "30分钟构造底分型可能小反弹，但周线下跌趋势强",
+                conservative: ["轻仓20%尝试反弹", "以30分钟底分型低点为严格止损", "如果30分钟转为(1,1)，可持有", "如果30分钟转为(-1,1)，立即止损"],
+                swing: ["用30%仓位尝试反弹", "快进快出，不恋战", "以30分钟压力位为止盈点", "一旦30分钟出现(1,0)，立即止盈"],
+                momentum: ["监控30分钟反弹力度", "如果反弹力度强，可适当延长持有时间", "如果反弹力度弱，立即止损"],
+                monitor: "30分钟反弹力度",
+                hexagram: { name: "睽卦", number: 38, symbol: "䷥", meaning: "火泽睽违，背离不合" }
+            },
+            
+            "3-1-0": {
+                name: "潜在反转",
+                color: "yellow",
+                desc: "周线构造底分型，日线顶分型可能失败而继续上涨",
+                conservative: ["减仓至60%", "监控周线底分型是否确认", "如果周线底分型确认转为(1,1)，则加仓", "如果周线底分型失败，则清仓"],
+                swing: ["分析30分钟走势类型", "由于周线可能见底，震荡可能较强势", "围绕30分钟中枢做短差", "如果30分钟突破中枢上轨，持有不动", "如果跌破中枢下轨，最后一次不回补"],
+                momentum: ["等待日线选择方向", "如果选择(1,1)，比较前后力度", "如果选择(-1,1)，清仓观望"],
+                monitor: "日线方向选择",
+                hexagram: { name: "蹇卦", number: 39, symbol: "䷦", meaning: "水山蹇难，艰难前进" }
+            },
+            "3-1-1": {
+                name: "方向选择",
+                color: "yellow",
+                desc: "30分钟顶分型构造，周线底分型支撑",
+                conservative: ["轻仓30%或空仓观望", "监控30分钟顶分型是否确认", "如果确认，减仓一半", "如果30分钟顶分型失败，加仓20%"],
+                swing: ["用30%仓位做短差", "以30分钟顶分型高点为压力位", "如果突破压力位，回补仓位", "如果跌破支撑位，减仓"],
+                momentum: ["监控30分钟顶分型的处理", "如果顶分型被破坏，在30分钟第二类买点加仓", "如果顶分型确认，减仓观望"],
+                monitor: "30分钟顶分型处理",
+                hexagram: { name: "解卦", number: 40, symbol: "䷧", meaning: "雷水解散，困境缓解" }
+            },
+            "3-1-2": {
+                name: "回调确认",
+                color: "orange",
+                desc: "30分钟下跌延伸，日线顶分型可能转为下跌",
+                conservative: ["减仓至40%", "监控30分钟是否有底背驰", "如果有底背驰，在30分钟第一类买点回补部分仓位", "如果日线转为(-1,1)确认，清仓"],
+                swing: ["减仓至50%", "用30%仓位在30分钟下跌中做短差", "以30分钟下跌中枢为基准", "如果30分钟出现底背驰，回补仓位"],
+                momentum: ["监控30分钟是否有底背驰", "如果有底背驰，在30分钟第一类买点回补大部分仓位", "如果30分钟反弹不创新高，减仓"],
+                monitor: "30分钟底背驰",
+                hexagram: { name: "损卦", number: 41, symbol: "䷨", meaning: "山泽损减，减少损失" }
+            },
+            "3-1-3": {
+                name: "筑底过程",
+                color: "green",
+                desc: "30分钟和周线均构造底分型，日线顶分型可能失败",
+                conservative: ["轻仓40%做多", "以周线底分型低点为止损", "如果30分钟转为(1,1)，加仓20%", "如果30分钟转为(-1,1)，减仓一半"],
+                swing: ["用50%仓位做多", "用30%仓位做短差", "以30分钟底分型低点为严格止损", "如果突破压力位，加仓"],
+                momentum: ["监控30分钟底分型的确认", "如果确认，在30分钟第二类买点加仓", "如果失败，减仓观望"],
+                monitor: "30分钟底分型确认",
+                hexagram: { name: "益卦", number: 42, symbol: "䷩", meaning: "风雷益增，增益补充" }
+            },
+            
+            // ==================== 第四类：日线底分型构造中 (R=3, 16种状态) ====================
+            "0-3-0": {
+                name: "回调结束可能",
+                color: "green",
+                desc: "周线上涨延伸，日线底分型可能确认回调结束",
+                conservative: ["回补多头至70%仓位", "监控日线底分型是否确认", "如果确认，加仓至满仓", "如果日线底分型失败，减仓至50%"],
+                swing: ["回补多头至80%仓位", "用20%仓位在30分钟做短差", "以日线底分型低点为支撑", "如果突破压力位，持有不动"],
+                momentum: ["等待日线选择方向", "如果选择(1,1)转为上涨：在30分钟回调不创新低时加仓", "如果选择(-1,1)继续下跌：在30分钟反弹不创新高时减仓"],
+                monitor: "日线方向选择",
+                hexagram: { name: "夬卦", number: 43, symbol: "䷪", meaning: "泽天夬决，果断决定" }
+            },
+            "0-3-1": {
+                name: "底分型构造",
+                color: "yellow",
+                desc: "30分钟顶分型构造可能回调，但周线上涨趋势强",
+                conservative: ["轻仓40%做多", "以日线底分型低点为止损", "如果30分钟顶分型失败，加仓20%", "如果30分钟顶分型确认，减仓一半"],
+                swing: ["用50%仓位做多", "用30%仓位做短差", "以30分钟顶分型高点为压力位", "如果突破压力位，加仓"],
+                momentum: ["监控30分钟顶分型的处理", "如果顶分型被破坏，在30分钟第二类买点加仓", "如果顶分型确认，减仓观望"],
+                monitor: "30分钟顶分型处理",
+                hexagram: { name: "姤卦", number: 44, symbol: "䷫", meaning: "天风姤遇，意外相遇" }
+            },
+            "0-3-2": {
+                name: "下跌延续可能",
+                color: "yellow",
+                desc: "30分钟已下跌延伸，日线底分型可能失败",
+                conservative: ["轻仓20%或空仓等待", "监控30分钟是否有底背驰", "如果有底背驰，在30分钟第一类买点加仓20%", "如果日线底分型失败，继续空仓"],
+                swing: ["空仓等待", "如果要做，只能用10%仓位轻仓尝试", "以30分钟下跌中枢为基准做短差", "快进快出，严格止损"],
+                momentum: ["空仓等待", "监控30分钟是否有底背驰", "如果有底背驰，在30分钟第一类买点轻仓尝试"],
+                monitor: "30分钟底背驰",
+                hexagram: { name: "萃卦", number: 45, symbol: "䷬", meaning: "泽地萃聚，聚集力量" }
+            },
+            "0-3-3": {
+                name: "共振底可能",
+                color: "green",
+                desc: "30分钟也构造底分型，日线底分型可能确认",
+                conservative: ["建仓50%做多", "以30分钟底分型低点为严格止损", "如果30分钟转为(1,1)，加仓20%", "如果30分钟转为(-1,1)，减仓一半"],
+                swing: ["建仓60%做多", "用40%仓位做短差", "以30分钟底分型低点为严格止损", "如果突破压力位，加仓"],
+                momentum: ["监控30分钟底分型的确认", "如果确认，在30分钟第二类买点加仓", "如果失败，减仓观望"],
+                monitor: "30分钟底分型确认",
+                hexagram: { name: "升卦", number: 46, symbol: "䷭", meaning: "地风升进，逐步上升" }
+            },
+            
+            "1-3-0": {
+                name: "下跌中继",
+                color: "yellow",
+                desc: "周线构造顶分型，日线底分型可能失败而继续下跌",
+                conservative: ["轻仓20%或空仓等待", "监控周线顶分型是否确认", "如果确认，不做多，可考虑做空", "如果周线顶分型失败，可适当做多"],
+                swing: ["空仓等待", "如果要做，只能用10%仓位轻仓尝试", "快进快出，严格止损"],
+                momentum: ["空仓等待", "等待周线选择明确方向", "方向明确后再入场"],
+                monitor: "周线方向选择",
+                hexagram: { name: "困卦", number: 47, symbol: "䷮", meaning: "泽水困顿，受困受限" }
+            },
+            "1-3-1": {
+                name: "方向不明",
+                color: "yellow",
+                desc: "30分钟顶分型构造，周线顶分型压制",
+                conservative: ["空仓观望", "监控30分钟顶分型是否确认", "如果确认，继续空仓", "如果30分钟顶分型失败，可轻仓20%尝试"],
+                swing: ["空仓观望", "不建议做任何操作", "等待市场明确方向"],
+                momentum: ["空仓观望", "等待市场选择明确方向", "方向明确后再入场"],
+                monitor: "市场方向选择",
+                hexagram: { name: "井卦", number: 48, symbol: "䷯", meaning: "水风井养，滋养不穷" }
+            },
+            "1-3-2": {
+                name: "下跌延续",
+                color: "yellow",
+                desc: "30分钟下跌延伸，日线底分型可能失败",
+                conservative: ["空仓观望", "监控日线底分型是否失败", "如果失败，可考虑做空", "如果30分钟出现底背驰，可轻仓10%尝试做多"],
+                swing: ["空仓观望", "如果要做，只能用5%仓位轻仓尝试", "严格止损，快进快出"],
+                momentum: ["空仓观望", "等待日线选择明确方向", "方向明确后再入场"],
+                monitor: "日线方向选择",
+                hexagram: { name: "革卦", number: 49, symbol: "䷰", meaning: "泽火革命，变革更新" }
+            },
+            "1-3-3": {
+                name: "潜在反弹",
+                color: "blue",
+                desc: "30分钟和日线均构造底分型，可能反弹",
+                conservative: ["轻仓20%尝试做多", "以日线底分型低点为严格止损", "如果30分钟转为(1,1)，可持有", "如果30分钟转为(-1,1)，立即止损"],
+                swing: ["用30%仓位尝试做多", "快进快出，不恋战", "以30分钟压力位为止盈点", "一旦30分钟出现(1,0)，立即止盈"],
+                momentum: ["监控30分钟反弹力度", "如果反弹力度强，可适当延长持有时间", "如果反弹力度弱，立即止损"],
+                monitor: "30分钟反弹力度",
+                hexagram: { name: "鼎卦", number: 50, symbol: "䷱", meaning: "火风鼎新，稳固更新" }
+            },
+            
+            "2-3-0": {
+                name: "下跌中继可能",
+                color: "yellow",
+                desc: "周线下跌延伸，日线底分型可能失败而继续下跌",
+                conservative: ["轻仓20%或空仓等待", "监控周线是否出现(-1,0)", "如果出现，可适当做多", "如果日线底分型失败，继续空仓"],
+                swing: ["空仓等待", "如果要做，只能用10%仓位轻仓尝试", "快进快出，严格止损"],
+                momentum: ["空仓等待", "等待周线出现(-1,0)信号", "信号出现后再考虑入场"],
+                monitor: "周线是否出现(-1,0)",
+                hexagram: { name: "震卦", number: 51, symbol: "䷲", meaning: "震为雷动，惊变动荡" }
+            },
+            "2-3-1": {
+                name: "反弹可能",
+                color: "yellow",
+                desc: "30分钟顶分型构造可能回调，但日线底分型可能确认反弹",
+                conservative: ["轻仓30%尝试做多", "以日线底分型低点为严格止损", "如果30分钟顶分型失败，加仓10%", "如果30分钟顶分型确认，减仓一半"],
+                swing: ["用40%仓位尝试做多", "用20%仓位做短差", "以30分钟顶分型高点为压力位", "如果突破压力位，加仓"],
+                momentum: ["监控30分钟顶分型的处理", "如果顶分型被破坏，在30分钟第二类买点加仓", "如果顶分型确认，减仓观望"],
+                monitor: "30分钟顶分型处理",
+                hexagram: { name: "艮卦", number: 52, symbol: "䷳", meaning: "艮为山止，停止静止" }
+            },
+            "2-3-2": {
+                name: "下跌减缓",
+                color: "yellow",
+                desc: "30分钟下跌延伸，但日线底分型构造可能止跌",
+                conservative: ["轻仓20%或空仓等待", "监控30分钟是否出现(-1,0)", "如果出现，可加仓20%", "如果日线底分型失败，继续空仓"],
+                swing: ["空仓等待", "如果要做，只能用10%仓位轻仓尝试", "以30分钟下跌中枢为基准做短差", "快进快出，严格止损"],
+                momentum: ["空仓等待", "监控30分钟是否有底背驰", "如果有底背驰，在30分钟第一类买点轻仓尝试"],
+                monitor: "30分钟底背驰",
+                hexagram: { name: "渐卦", number: 53, symbol: "䷴", meaning: "风山渐进，逐步前进" }
+            },
+            "2-3-3": {
+                name: "共振底可能",
+                color: "green",
+                desc: "30分钟也构造底分型，日线底分型可能确认",
+                conservative: ["轻仓30%尝试做多", "以日线底分型低点为严格止损", "如果30分钟转为(1,1)，可持有", "如果30分钟转为(-1,1)，立即止损"],
+                swing: ["用40%仓位尝试做多", "快进快出，不恋战", "以30分钟压力位为止盈点", "一旦30分钟出现(1,0)，立即止盈"],
+                momentum: ["监控30分钟反弹力度", "如果反弹力度强，可适当延长持有时间", "如果反弹力度弱，立即止损"],
+                monitor: "30分钟反弹力度",
+                hexagram: { name: "归妹卦", number: 54, symbol: "䷵", meaning: "雷泽归妹，回归本原" }
+            },
+            
+            "3-3-0": {
+                name: "潜在反转",
+                color: "green",
+                desc: "周线构造底分型，日线底分型可能确认反转",
+                conservative: ["建仓50%做多", "监控周线底分型是否确认", "如果确认，加仓至80%", "如果周线底分型失败，减仓至30%"],
+                swing: ["建仓60%做多", "用40%仓位做短差", "以周线底分型低点为支撑", "如果日线突破压力位，加仓"],
+                momentum: ["监控周线底分型的确认", "如果确认，在日线第二类买点加仓", "如果失败，减仓观望"],
+                monitor: "周线底分型确认",
+                hexagram: { name: "丰卦", number: 55, symbol: "䷶", meaning: "雷火丰盛，盛大富有" }
+            },
+            "3-3-1": {
+                name: "底分型共振",
+                color: "yellow",
+                desc: "30分钟顶分型构造可能回调，但日线和周线底分型支撑",
+                conservative: ["轻仓40%做多", "以周线底分型低点为止损", "如果30分钟顶分型失败，加仓20%", "如果30分钟顶分型确认，减仓一半"],
+                swing: ["用50%仓位做多", "用30%仓位做短差", "以30分钟顶分型高点为压力位", "如果突破压力位，加仓"],
+                momentum: ["监控30分钟顶分型的处理", "如果顶分型被破坏，在30分钟第二类买点加仓", "如果顶分型确认，减仓观望"],
+                monitor: "30分钟顶分型处理",
+                hexagram: { name: "旅卦", number: 56, symbol: "䷷", meaning: "火山旅居，漂泊不定" }
+            },
+            "3-3-2": {
+                name: "最后一跌可能",
+                color: "orange",
+                desc: "30分钟下跌延伸，但日线和周线底分型未破坏",
+                conservative: ["轻仓20%或空仓等待", "监控30分钟是否有底背驰", "如果有底背驰，在30分钟第一类买点加仓30%", "如果日线底分型失败，继续空仓"],
+                swing: ["空仓等待", "如果要做，只能用10%仓位轻仓尝试", "以30分钟下跌中枢为基准做短差", "快进快出，严格止损"],
+                momentum: ["空仓等待", "监控30分钟是否有底背驰", "如果有底背驰，在30分钟第一类买点轻仓尝试"],
+                monitor: "30分钟底背驰",
+                hexagram: { name: "巽卦", number: 57, symbol: "䷸", meaning: "巽为风入，顺从进入" }
+            },
+            "3-3-3": {
+                name: "强烈见底信号",
+                color: "green",
+                desc: "三个级别均构造底分型，共振强烈",
+                conservative: ["逐步建仓，先建仓40%", "监控三个级别底分型是否确认", "如果确认，加仓至80%", "如果任何一个级别底分型失败，减仓一半"],
+                swing: ["建仓60%做多", "用40%仓位做短差", "以30分钟底分型低点为严格止损", "如果突破压力位，加仓"],
+                momentum: ["等待日线选择方向", "如果选择(-1,1)继续下跌：记录(-1,0)前一段(-1,1)为A段，记录(-1,0)后一段(-1,1)为B段，比较A段和B段的力度，如果B段力度<A段，在30分钟上用区间套定位精确低点", "如果选择(1,1)转为上涨：在30分钟回调不创新低时建仓"],
+                monitor: "日线方向选择",
+                hexagram: { name: "兑卦", number: 58, symbol: "䷹", meaning: "兑为泽悦，喜悦收获" }
+            }
+        };
+
+        // ==================== 状态历史管理 ====================
+        let stateHistory = [];
+        let currentHistoryIndex = -1;
+        
+        // 添加状态到历史
+        function addToStateHistory(stateKey) {
+            // 如果当前不在历史末尾，删除当前位置之后的所有历史
+            if (currentHistoryIndex < stateHistory.length - 1) {
+                stateHistory = stateHistory.slice(0, currentHistoryIndex + 1);
+            }
+            
+            // 添加新状态
+            const stateData = stateDatabase[stateKey];
+            if (stateData) {
+                const [z, r, m] = stateKey.split('-');
+                const historyItem = {
+                    stateKey: stateKey,
+                    stateCode: `Z${z}-R${r}-M${m}`,
+                    name: stateData.name,
+                    color: stateData.color,
+                    hexagram: stateData.hexagram,
+                    timestamp: new Date().toLocaleTimeString('zh-CN', { hour12: false })
+                };
+                
+                stateHistory.push(historyItem);
+                currentHistoryIndex = stateHistory.length - 1;
+                updateHistoryControls();
+                renderStateHistory();
+            }
+        }
+        
+        // 后退到上一个状态
+        function historyBack() {
+            if (currentHistoryIndex > 0) {
+                currentHistoryIndex--;
+                const historyItem = stateHistory[currentHistoryIndex];
+                setState(historyItem.stateKey, true); // true表示不添加到历史
+                updateHistoryControls();
+                renderStateHistory();
+            }
+        }
+        
+        // 前进到下一个状态
+        function historyForward() {
+            if (currentHistoryIndex < stateHistory.length - 1) {
+                currentHistoryIndex++;
+                const historyItem = stateHistory[currentHistoryIndex];
+                setState(historyItem.stateKey, true); // true表示不添加到历史
+                updateHistoryControls();
+                renderStateHistory();
+            }
+        }
+        
+        // 更新历史控制按钮状态
+        function updateHistoryControls() {
+            const backBtn = document.getElementById('back-btn');
+            const forwardBtn = document.getElementById('forward-btn');
+            const historyCount = document.getElementById('history-count');
+            
+            backBtn.disabled = currentHistoryIndex <= 0;
+            forwardBtn.disabled = currentHistoryIndex >= stateHistory.length - 1;
+            historyCount.textContent = stateHistory.length;
+        }
+        
+        // 渲染状态历史列表
+        function renderStateHistory() {
+            const historyList = document.getElementById('state-history');
+            
+            if (stateHistory.length === 0) {
+                historyList.innerHTML = '<p style="text-align:center; color:#666; padding:20px;">暂无历史记录</p>';
+                return;
+            }
+            
+            let html = '';
+            stateHistory.forEach((item, index) => {
+                const isActive = index === currentHistoryIndex;
+                const colorClass = getColorHex(item.color);
+                
+                html += `
+                    <div class="history-item ${isActive ? 'active' : ''}" onclick="jumpToHistory(${index})">
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <div>
+                                <span style="font-weight: bold; color: ${colorClass};">${item.stateCode}</span>
+                                <span style="font-size: 0.85rem; margin-left: 8px; color: #555;">${item.name}</span>
+                            </div>
+                            <div style="font-size: 0.8rem; color: #888;">${item.timestamp}</div>
+                        </div>
+                        <div style="font-size: 0.75rem; color: #666; margin-top: 5px;">
+                            ${item.hexagram.symbol} ${item.hexagram.name} (${item.hexagram.number})
+                        </div>
+                    </div>
+                `;
+            });
+            
+            historyList.innerHTML = html;
+        }
+        
+        // 跳转到指定历史记录
+        function jumpToHistory(index) {
+            if (index >= 0 && index < stateHistory.length) {
+                currentHistoryIndex = index;
+                const historyItem = stateHistory[index];
+                setState(historyItem.stateKey, true);
+                updateHistoryControls();
+                renderStateHistory();
+            }
+        }
+        
+        // 清空历史记录
+        function clearHistory() {
+            if (confirm('确定清空状态历史记录吗？')) {
+                stateHistory = [];
+                currentHistoryIndex = -1;
+                updateHistoryControls();
+                renderStateHistory();
+                showNotification('状态历史记录已清空', 'info');
+            }
+        }
+
+        // ==================== 核心改进：正确的转换逻辑 ====================
+        
+        // 笔状态转换规则
+        const transitionRules = {
+            0: [1],     // (1,1) → 只能转 (1,0)
+            1: [0, 2],  // (1,0) → 可转 (1,1) 或 (-1,1)
+            2: [3],     // (-1,1) → 只能转 (-1,0)
+            3: [2, 0]   // (-1,0) → 可转 (-1,1) 或 (1,1)
+        };
+        
+        // 获取有效的后续状态（正确的转换逻辑）
+        function getNextStates(stateKey) {
+            const [z, r, m] = stateKey.split('-').map(Number);
+            const nextStates = [];
+            
+            // 周线(Z)的可能变化
+            const zNext = transitionRules[z];
+            zNext.forEach(nz => {
+                nextStates.push(`${nz}-${r}-${m}`);
+            });
+            
+            // 日线(R)的可能变化
+            const rNext = transitionRules[r];
+            rNext.forEach(nr => {
+                nextStates.push(`${z}-${nr}-${m}`);
+            });
+            
+            // 30分钟(M)的可能变化
+            const mNext = transitionRules[m];
+            mNext.forEach(nm => {
+                nextStates.push(`${z}-${r}-${nm}`);
+            });
+            
+            return nextStates;
+        }
+        
+        // 获取有效的前置状态（正确的转换逻辑）
+        function getPreviousStates(stateKey) {
+            const [z, r, m] = stateKey.split('-').map(Number);
+            const previousStates = [];
+            
+            // 根据转换规则反推前置状态
+            // 前置状态规则：
+            // (1,1)的前置可以是(1,0)或(-1,0)
+            // (1,0)的前置只能是(1,1)
+            // (-1,1)的前置可以是(1,0)或(-1,0)
+            // (-1,0)的前置只能是(-1,1)
+            
+            // 周线(Z)的可能前置
+            const zPrev = getPreviousSingleState(z);
+            zPrev.forEach(pz => {
+                previousStates.push(`${pz}-${r}-${m}`);
+            });
+            
+            // 日线(R)的可能前置
+            const rPrev = getPreviousSingleState(r);
+            rPrev.forEach(pr => {
+                previousStates.push(`${z}-${pr}-${m}`);
+            });
+            
+            // 30分钟(M)的可能前置
+            const mPrev = getPreviousSingleState(m);
+            mPrev.forEach(pm => {
+                previousStates.push(`${z}-${r}-${pm}`);
+            });
+            
+            return previousStates;
+        }
+        
+        function getPreviousSingleState(state) {
+            switch(state) {
+                case 0: return [1, 3];  // (1,1) 前置: (1,0) 或 (-1,0)
+                case 1: return [0];     // (1,0) 前置: (1,1)
+                case 2: return [1, 3];  // (-1,1) 前置: (1,0) 或 (-1,0)
+                case 3: return [2];     // (-1,0) 前置: (-1,1)
+                default: return [];
+            }
+        }
+        
+        // 获取转换描述
+        function getTransitionDescription(fromState, toState) {
+            const from = fromState.split('-').map(Number);
+            const to = toState.split('-').map(Number);
+            
+            // 找到变化的级别
+            let changedIndex = -1;
+            let changedLevel = '';
+            for (let i = 0; i < 3; i++) {
+                if (from[i] !== to[i]) {
+                    changedIndex = i;
+                    changedLevel = i === 0 ? '周线(Z)' : i === 1 ? '日线(R)' : '30分钟(M)';
+                    break;
+                }
+            }
+            
+            if (changedIndex === -1) return "无变化";
+            
+            const fromVal = from[changedIndex];
+            const toVal = to[changedIndex];
+            const key = `${fromVal}-${toVal}`;
+            
+            const descMap = {
+                "0-1": "上涨延伸 → 顶分型构造",
+                "1-0": "顶分型破坏 → 继续上涨",
+                "1-2": "顶分型确认 → 转为下跌",
+                "2-3": "下跌延伸 → 底分型构造",
+                "3-2": "底分型破坏 → 继续下跌",
+                "3-0": "底分型确认 → 转为上涨"
+            };
+            
+            const desc = descMap[key] || "状态转换";
+            const importance = changedIndex === 1 ? " (操作级别)" : changedIndex === 2 ? " (预警级别)" : " (大级别)";
+            
+            return `${changedLevel}: ${desc}${importance}`;
+        }
+
+        // ==================== 全局变量 ====================
+        let currentState = "0-0-0";
+        let queryCount = 0;
+        let usageHistory = [];
+        
+        // ==================== 初始化函数 ====================
+        function init() {
+            initMatrix();
+            loadFavorites();
+            loadHistory();
+            loadHexagrams();
+            setState("0-0-0");
+            queryState();
+            updateStats();
+            
+            setTimeout(() => {
+                showNotification('三级别交易决策系统（缠论易经64卦版）已加载完成！', 'success');
+            }, 1000);
+        }
+        
+        // ==================== 64卦初始化 ====================
+        function loadHexagrams() {
+            const hexagramList = document.getElementById('hexagram-list');
+            let html = '';
+            
+            // 遍历所有状态，为每个状态创建一个卦象显示
+            Object.keys(stateDatabase).forEach((stateKey, index) => {
+                const stateData = stateDatabase[stateKey];
+                const [z, r, m] = stateKey.split('-');
+                const hexagram = stateData.hexagram;
+                
+                html += `
+                    <div class="hexagram-item" onclick="setState('${stateKey}')">
+                        <div class="hexagram-header">
+                            <div class="hexagram-name">${hexagram.symbol} ${hexagram.name}</div>
+                            <div class="hexagram-number">${hexagram.number}</div>
+                        </div>
+                        <div style="font-size: 0.9rem; font-weight: bold; color: ${getColorHex(stateData.color)};">
+                            Z${z}-R${r}-M${m}: ${stateData.name}
+                        </div>
+                        <div class="hexagram-desc">${hexagram.meaning}</div>
+                        <div class="hexagram-relation">
+                            对应状态: ${stateData.desc}
+                        </div>
+                    </div>
+                `;
+            });
+            
+            hexagramList.innerHTML = html;
+        }
+        
+        // ==================== 矩阵初始化 ====================
+        function initMatrix() {
+            const matrix = document.getElementById('matrix');
+            matrix.innerHTML = '';
+            
+            const headers = ['R\\Z', 'Z0↑', 'Z1顶', 'Z2↓', 'Z3底'];
+            headers.forEach(header => {
+                const cell = document.createElement('div');
+                cell.className = 'matrix-cell matrix-header';
+                cell.textContent = header;
+                matrix.appendChild(cell);
+            });
+            
+            const rows = ['R0↑', 'R1顶', 'R2↓', 'R3底'];
+            rows.forEach((row, rIndex) => {
+                const rowHeader = document.createElement('div');
+                rowHeader.className = 'matrix-cell matrix-header';
+                rowHeader.textContent = row;
+                matrix.appendChild(rowHeader);
+                
+                for (let z = 0; z < 4; z++) {
+                    const cell = document.createElement('div');
+                    cell.className = 'matrix-cell matrix-content';
+                    
+                    let content = '';
+                    for (let m = 0; m < 4; m++) {
+                        const stateKey = `${z}-${rIndex}-${m}`;
+                        const stateData = stateDatabase[stateKey];
+                        
+                        const color = stateData ? stateData.color : 'gray';
+                        const colorHex = getColorHex(color);
+                        
+                        content += `
+                            <button class="m-state-btn" onclick="setState('${stateKey}')" 
+                                    style="background: ${colorHex};">
+                                M${m}
+                            </button>
+                        `;
+                    }
+                    
+                    cell.innerHTML = content;
+                    matrix.appendChild(cell);
+                }
+            });
+        }
+        
+        // ==================== 辅助函数 ====================
+        function getColorHex(colorName) {
+            const colors = {
+                'green': '#34a853',
+                'red': '#ea4335',
+                'yellow': '#fbbc05',
+                'orange': '#fa7b17',
+                'blue': '#4285f4',
+                'purple': '#8a2be2',
+                'gray': '#9e9e9e'
+            };
+            return colors[colorName] || '#9e9e9e';
+        }
+        
+        function getColorText(color) {
+            const colorTexts = {
+                'green': '🟢 做多信号',
+                'red': '🔴 做空信号',
+                'yellow': '🟡 观望信号',
+                'orange': '🟠 转向信号',
+                'blue': '🔵 反弹信号',
+                'purple': '🟣 易经64卦'
+            };
+            return colorTexts[color] || '未知信号';
+        }
+        
+        // ==================== 状态设置 ====================
+        function setState(stateKey, skipHistory = false) {
+            currentState = stateKey;
+            
+            const [z, r, m] = stateKey.split('-');
+            document.getElementById('select-z').value = z;
+            document.getElementById('select-r').value = r;
+            document.getElementById('select-m').value = m;
+            
+            document.getElementById('current-state-display').textContent = `Z${z}-R${r}-M${m}`;
+            document.getElementById('fav-state-code').value = `Z${z}-R${r}-M${m}`;
+            
+            // 添加到历史记录（除非特别指定跳过）
+            if (!skipHistory) {
+                addToStateHistory(stateKey);
+            }
+            
+            queryState();
+        }
+        
+        // ==================== 状态查询 ====================
+        function queryState() {
+            const z = document.getElementById('select-z').value;
+            const r = document.getElementById('select-r').value;
+            const m = document.getElementById('select-m').value;
+            
+            const stateKey = `${z}-${r}-${m}`;
+            currentState = stateKey;
+            
+            const stateData = stateDatabase[stateKey];
+            
+            if (!stateData) {
+                alert('该状态数据尚未定义');
+                return;
+            }
+            
+            // 更新状态显示
+            document.getElementById('state-code').textContent = `Z${z}-R${r}-M${m}`;
+            document.getElementById('state-desc').textContent = stateData.desc;
+            document.getElementById('monitor-points').textContent = stateData.monitor;
+            
+            // 更新卦象信息
+            document.getElementById('hexagram-info').textContent = 
+                `${stateData.hexagram.name} - ${stateData.hexagram.meaning}`;
+            document.getElementById('hexagram-tag').textContent = 
+                `${stateData.hexagram.symbol} ${stateData.hexagram.name}`;
+            
+            // 更新颜色标签
+            const colorTag = document.getElementById('state-color-tag');
+            colorTag.textContent = getColorText(stateData.color);
+            colorTag.className = `color-tag ${stateData.color}-bg`;
+            
+            // 更新操作建议
+            document.getElementById('conservative-actions').innerHTML = 
+                stateData.conservative.map(action => `<li>${action}</li>`).join('');
+            
+            document.getElementById('swing-actions').innerHTML = 
+                stateData.swing.map(action => `<li>${action}</li>`).join('');
+            
+            document.getElementById('momentum-actions').innerHTML = 
+                stateData.momentum.map(action => `<li>${action}</li>`).join('');
+            
+            // 显示结果框
+            document.getElementById('result').style.display = 'block';
+            
+            // 更新转换地图（使用正确的转换逻辑）
+            updateConversionMap(stateKey);
+            
+            // 更新查询次数
+            queryCount++;
+            document.getElementById('total-queries').textContent = queryCount;
+            
+            // 记录使用历史
+            addToUsageHistory(stateKey, stateData.name);
+            
+            // 滚动到结果
+            document.getElementById('result').scrollIntoView({ behavior: 'smooth' });
+        }
+        
+        // ==================== 更新转换地图（使用正确的转换逻辑）====================
+        function updateConversionMap(stateKey) {
+            const [z, r, m] = stateKey.split('-').map(Number);
+            
+            // 更新当前状态详情
+            const stateData = stateDatabase[stateKey];
+            const currentStateDetail = document.getElementById('current-state-detail');
+            
+            currentStateDetail.innerHTML = `
+                <div style="background: ${getColorHex(stateData.color)}; color: white; padding: 15px; border-radius: 8px;">
+                    <div style="font-size: 1.3rem; font-weight: bold;">Z${z}-R${r}-M${m}</div>
+                    <div style="margin-top: 8px; font-size:0.9rem;">${stateData.name}</div>
+                    <div style="margin-top: 5px; font-size:0.8rem; opacity:0.9;">${stateData.hexagram.symbol} ${stateData.hexagram.name} - ${stateData.hexagram.meaning}</div>
+                </div>
+            `;
+            
+            // 使用正确的转换逻辑获取前后状态
+            const previousStates = getPreviousStates(stateKey);
+            const nextStates = getNextStates(stateKey);
+            
+            // 更新前置状态
+            const previousStatesContainer = document.getElementById('previous-states');
+            previousStatesContainer.innerHTML = '';
+            
+            // 更新后续状态
+            const nextStatesContainer = document.getElementById('next-states');
+            nextStatesContainer.innerHTML = '';
+            
+            // 显示前置状态
+            previousStates.forEach(state => {
+                const [adjZ, adjR, adjM] = state.split('-').map(Number);
+                const adjStateData = stateDatabase[state];
+                const transitionDesc = getTransitionDescription(state, stateKey);
+                
+                const item = document.createElement('div');
+                item.className = 'state-item';
+                
+                if (adjStateData) {
+                    item.innerHTML = `
+                        <div style="display:flex; align-items:center; justify-content:space-between;">
+                            <div>
+                                <span style="font-weight:bold;">Z${adjZ}-R${adjR}-M${adjM}</span>
+                                <span style="font-size:0.85rem; margin-left:8px; color:#555;">${adjStateData.name}</span>
+                            </div>
+                            <span style="font-size:0.8rem; background:${getColorHex(adjStateData.color)}; color:white; padding:2px 8px; border-radius:10px;">
+                                ${adjStateData.color === 'green' ? '🟢' : 
+                                  adjStateData.color === 'red' ? '🔴' : 
+                                  adjStateData.color === 'yellow' ? '🟡' : 
+                                  adjStateData.color === 'orange' ? '🟠' : 
+                                  adjStateData.color === 'blue' ? '🔵' : '🟣'}
+                            </span>
+                        </div>
+                        <div style="font-size:0.75rem; color:#666; margin-top:5px; padding:4px; background:rgba(0,0,0,0.05); border-radius:4px;">
+                            ${transitionDesc}
+                        </div>
+                    `;
+                } else {
+                    item.innerHTML = `
+                        <div style="display:flex; align-items:center; justify-content:space-between;">
+                            <div>
+                                <span style="font-weight:bold;">Z${adjZ}-R${adjR}-M${adjM}</span>
+                                <span style="font-size:0.85rem; margin-left:8px; color:#888;">（基础状态）</span>
+                            </div>
+                        </div>
+                        <div style="font-size:0.75rem; color:#666; margin-top:5px; padding:4px; background:rgba(0,0,0,0.05); border-radius:4px;">
+                            ${transitionDesc}
+                        </div>
+                    `;
+                }
+                
+                item.onclick = () => setState(state);
+                previousStatesContainer.appendChild(item);
+            });
+            
+            // 显示后续状态
+            nextStates.forEach(state => {
+                const [adjZ, adjR, adjM] = state.split('-').map(Number);
+                const adjStateData = stateDatabase[state];
+                const transitionDesc = getTransitionDescription(stateKey, state);
+                
+                const item = document.createElement('div');
+                item.className = 'state-item';
+                
+                if (adjStateData) {
+                    item.innerHTML = `
+                        <div style="display:flex; align-items:center; justify-content:space-between;">
+                            <div>
+                                <span style="font-weight:bold;">Z${adjZ}-R${adjR}-M${adjM}</span>
+                                <span style="font-size:0.85rem; margin-left:8px; color:#555;">${adjStateData.name}</span>
+                            </div>
+                            <span style="font-size:0.8rem; background:${getColorHex(adjStateData.color)}; color:white; padding:2px 8px; border-radius:10px;">
+                                ${adjStateData.color === 'green' ? '🟢' : 
+                                  adjStateData.color === 'red' ? '🔴' : 
+                                  adjStateData.color === 'yellow' ? '🟡' : 
+                                  adjStateData.color === 'orange' ? '🟠' : 
+                                  adjStateData.color === 'blue' ? '🔵' : '🟣'}
+                            </span>
+                        </div>
+                        <div style="font-size:0.75rem; color:#666; margin-top:5px; padding:4px; background:rgba(0,0,0,0.05); border-radius:4px;">
+                            ${transitionDesc}
+                        </div>
+                    `;
+                } else {
+                    item.innerHTML = `
+                        <div style="display:flex; align-items:center; justify-content:space-between;">
+                            <div>
+                                <span style="font-weight:bold;">Z${adjZ}-R${adjR}-M${adjM}</span>
+                                <span style="font-size:0.85rem; margin-left:8px; color:#888;">（基础状态）</span>
+                            </div>
+                        </div>
+                        <div style="font-size:0.75rem; color:#666; margin-top:5px; padding:4px; background:rgba(0,0,0,0.05); border-radius:4px;">
+                            ${transitionDesc}
+                        </div>
+                    `;
+                }
+                
+                item.onclick = () => setState(state);
+                nextStatesContainer.appendChild(item);
+            });
+            
+            // 如果没有状态，显示提示
+            if (previousStatesContainer.children.length === 0) {
+                previousStatesContainer.innerHTML = '<p style="text-align:center; color:#666; padding:20px;">无前置状态</p>';
+            }
+            
+            if (nextStatesContainer.children.length === 0) {
+                nextStatesContainer.innerHTML = '<p style="text-align:center; color:#666; padding:20px;">无后续状态</p>';
+            }
+        }
+        
+        // ==================== 标签切换 ====================
+        function switchTab(tabIndex) {
+            const tabs = document.querySelectorAll('.tab');
+            tabs.forEach((tab, index) => {
+                tab.classList.toggle('active', index === tabIndex);
+            });
+            
+            const tabContents = [
+                'tab-query',
+                'tab-map',
+                'tab-hexagrams',
+                'tab-favorites',
+                'tab-history'
+            ];
+            
+            tabContents.forEach((contentId, index) => {
+                document.getElementById(contentId).classList.toggle('active', index === tabIndex);
+            });
+            
+            if (tabIndex === 3) {
+                loadFavorites();
+            } else if (tabIndex === 4) {
+                loadHistory();
+            }
+        }
+        
+        // ==================== 收藏功能 ====================
+        function addToFavorites() {
+            const stateKey = currentState;
+            const [z, r, m] = stateKey.split('-');
+            const stateData = stateDatabase[stateKey];
+            
+            if (!stateData) {
+                alert('无法添加未定义的状态到收藏夹');
+                return;
+            }
+            
+            document.getElementById('fav-name').value = stateData.name;
+            document.getElementById('fav-state-code').value = `Z${z}-R${r}-M${m}`;
+            document.getElementById('fav-notes').value = `状态: ${stateData.name}\n对应卦象: ${stateData.hexagram.symbol} ${stateData.hexagram.name}\n含义: ${stateData.desc}\n操作要点: ${stateData.conservative[0]}`;
+            
+            switchTab(3);
+            document.getElementById('fav-name').focus();
+        }
+        
+        function saveFavorite() {
+            const name = document.getElementById('fav-name').value.trim();
+            const stateCode = document.getElementById('fav-state-code').value.trim();
+            const notes = document.getElementById('fav-notes').value.trim();
+            
+            if (!name) {
+                alert('请输入收藏名称');
+                return;
+            }
+            
+            if (!stateCode) {
+                alert('请先选择一个状态');
+                return;
+            }
+            
+            const favorite = {
+                id: Date.now(),
+                name: name,
+                stateCode: stateCode,
+                notes: notes,
+                date: new Date().toLocaleDateString('zh-CN'),
+                time: new Date().toLocaleTimeString('zh-CN', { hour12: false })
+            };
+            
+            let favorites = JSON.parse(localStorage.getItem('trade_favorites') || '[]');
+            
+            const exists = favorites.some(fav => fav.stateCode === stateCode);
+            if (exists) {
+                if (!confirm('该状态已存在于收藏夹中，是否覆盖？')) {
+                    return;
+                }
+                favorites = favorites.filter(fav => fav.stateCode !== stateCode);
+            }
+            
+            favorites.push(favorite);
+            localStorage.setItem('trade_favorites', JSON.stringify(favorites));
+            
+            loadFavorites();
+            document.getElementById('fav-name').value = '';
+            document.getElementById('fav-notes').value = '';
+            
+            showNotification('已成功添加到收藏夹！', 'success');
+            updateStats();
+        }
+        
+        function loadFavorites() {
+            const favoritesList = document.getElementById('favorites-list');
+            const favorites = JSON.parse(localStorage.getItem('trade_favorites') || '[]');
+            
+            if (favorites.length === 0) {
+                favoritesList.innerHTML = `
+                    <div style="text-align: center; padding: 30px; color: #666;">
+                        <div style="font-size: 2.5rem; margin-bottom: 15px;">⭐</div>
+                        <h3>暂无收藏</h3>
+                        <p>将您常用的状态添加到收藏夹，方便快速访问</p>
+                        <button class="btn" onclick="addToFavorites()" style="margin-top: 15px;">
+                            <span>⭐</span> 添加当前状态到收藏
+                        </button>
+                    </div>
+                `;
+                return;
+            }
+            
+            let html = '';
+            favorites.forEach((fav, index) => {
+                const match = fav.stateCode.match(/Z(\d)-R(\d)-M(\d)/);
+                let color = 'gray';
+                let hexagramSymbol = '䷀';
+                if (match) {
+                    const stateKey = `${match[1]}-${match[2]}-${match[3]}`;
+                    const stateData = stateDatabase[stateKey];
+                    if (stateData) {
+                        color = stateData.color;
+                        hexagramSymbol = stateData.hexagram.symbol;
+                    }
+                }
+                
+                html += `
+                    <div class="favorite-item">
+                        <div class="favorite-header">
+                            <div class="favorite-state">${fav.stateCode}</div>
+                            <div class="favorite-date">${fav.date}</div>
+                        </div>
+                        <div style="font-weight: bold; margin: 8px 0; color: ${getColorHex(color)};">${fav.name}</div>
+                        <div style="font-size: 0.9rem; margin: 5px 0; color: var(--purple-color);">
+                            ${hexagramSymbol} ${fav.stateCode.match(/Z(\d)-R(\d)-M(\d)/) ? stateDatabase[`${match[1]}-${match[2]}-${match[3]}`]?.hexagram?.name || '' : ''}
+                        </div>
+                        <div class="favorite-notes">${fav.notes}</div>
+                        <div class="favorite-actions">
+                            <button class="btn btn-small" onclick="loadFavoriteState('${fav.stateCode}')">
+                                <span>🔍</span> 查看
+                            </button>
+                            <button class="btn btn-small btn-warning" onclick="editFavorite(${fav.id})">
+                                <span>✏️</span> 编辑
+                            </button>
+                            <button class="btn btn-small" style="background:#666;" onclick="deleteFavorite(${fav.id})">
+                                <span>🗑️</span> 删除
+                            </button>
+                        </div>
+                    </div>
+                `;
+            });
+            
+            favoritesList.innerHTML = html;
+        }
+        
+        function loadFavoriteState(stateCode) {
+            const match = stateCode.match(/Z(\d)-R(\d)-M(\d)/);
+            if (match) {
+                const stateKey = `${match[1]}-${match[2]}-${match[3]}`;
+                setState(stateKey);
+                switchTab(0);
+            }
+        }
+        
+        function editFavorite(id) {
+            const favorites = JSON.parse(localStorage.getItem('trade_favorites') || '[]');
+            const favorite = favorites.find(fav => fav.id === id);
+            
+            if (favorite) {
+                document.getElementById('fav-name').value = favorite.name;
+                document.getElementById('fav-state-code').value = favorite.stateCode;
+                document.getElementById('fav-notes').value = favorite.notes;
+                
+                deleteFavorite(id, false);
+                document.getElementById('fav-name').scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+        
+        function deleteFavorite(id, confirm = true) {
+            if (confirm && !window.confirm('确定删除这个收藏吗？')) {
+                return;
+            }
+            
+            let favorites = JSON.parse(localStorage.getItem('trade_favorites') || '[]');
+            favorites = favorites.filter(fav => fav.id !== id);
+            localStorage.setItem('trade_favorites', JSON.stringify(favorites));
+            
+            loadFavorites();
+            updateStats();
+            showNotification('收藏已删除', 'info');
+        }
+        
+        // ==================== 使用记录功能 ====================
+        function addToUsageHistory(stateKey, stateName) {
+            const historyItem = {
+                time: new Date().toLocaleTimeString('zh-CN', { hour12: false }),
+                state: `Z${stateKey.split('-')[0]}-R${stateKey.split('-')[1]}-M${stateKey.split('-')[2]}`,
+                name: stateName
+            };
+            
+            usageHistory.unshift(historyItem);
+            
+            if (usageHistory.length > 50) {
+                usageHistory.pop();
+            }
+            
+            localStorage.setItem('usageHistory', JSON.stringify(usageHistory));
+            
+            if (document.getElementById('tab-history').classList.contains('active')) {
+                loadHistory();
+            }
+        }
+        
+        function loadHistory() {
+            const savedHistory = localStorage.getItem('usageHistory');
+            if (savedHistory) {
+                usageHistory = JSON.parse(savedHistory);
+            }
+            
+            const historyDiv = document.getElementById('usage-history');
+            
+            if (usageHistory.length === 0) {
+                historyDiv.innerHTML = `
+                    <div style="text-align: center; padding: 30px; color: #666;">
+                        <div style="font-size: 2.5rem; margin-bottom: 15px;">📊</div>
+                        <h3>暂无使用记录</h3>
+                        <p>开始查询状态，记录将会在这里显示</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            let html = '';
+            usageHistory.forEach((item, index) => {
+                html += `
+                    <div class="history-record">
+                        <div>
+                            <div class="history-record-state">${item.state}</div>
+                            <div class="history-record-time">${item.time}</div>
+                        </div>
+                        <div style="color: #555; font-size:0.9rem;">${item.name}</div>
+                    </div>
+                `;
+            });
+            
+            historyDiv.innerHTML = html;
+        }
+        
+        function clearAllData() {
+            if (confirm('确定清空所有数据吗？包括收藏夹、使用记录和状态历史？')) {
+                localStorage.removeItem('trade_favorites');
+                localStorage.removeItem('usageHistory');
+                stateHistory = [];
+                currentHistoryIndex = -1;
+                usageHistory = [];
+                queryCount = 0;
+                
+                loadFavorites();
+                loadHistory();
+                updateHistoryControls();
+                renderStateHistory();
+                updateStats();
+                
+                showNotification('所有数据已清空', 'info');
+            }
+        }
+        
+        // ==================== 导出功能 ====================
+        function exportFavorites() {
+            const favorites = JSON.parse(localStorage.getItem('trade_favorites') || '[]');
+            
+            if (favorites.length === 0) {
+                alert('收藏夹为空，无法导出');
+                return;
+            }
+            
+            const dataStr = JSON.stringify(favorites, null, 2);
+            downloadFile(dataStr, '收藏夹.json');
+            showNotification('收藏夹导出成功！', 'success');
+        }
+        
+        function exportHistory() {
+            if (usageHistory.length === 0) {
+                alert('使用记录为空，无法导出');
+                return;
+            }
+            
+            const dataStr = JSON.stringify(usageHistory, null, 2);
+            downloadFile(dataStr, '使用记录.json');
+            showNotification('使用记录导出成功！', 'success');
+        }
+        
+        function downloadFile(content, filename) {
+            const blob = new Blob([content], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = filename;
+            a.click();
+            URL.revokeObjectURL(url);
+        }
+        
+        // ==================== 通知系统 ====================
+        function showNotification(message, type = 'info') {
+            const notification = document.getElementById('notification');
+            const icon = document.getElementById('notification-icon');
+            const text = document.getElementById('notification-text');
+            
+            const icons = {
+                'info': '🔔',
+                'success': '✅',
+                'warning': '⚠️',
+                'error': '❌'
+            };
+            
+            icon.textContent = icons[type] || '🔔';
+            text.textContent = message;
+            
+            notification.style.display = 'flex';
+            
+            setTimeout(() => {
+                notification.style.display = 'none';
+            }, 3000);
+        }
+        
+        // ==================== 统计数据更新 ====================
+        function updateStats() {
+            document.getElementById('total-queries').textContent = queryCount;
+            const favorites = JSON.parse(localStorage.getItem('trade_favorites') || '[]');
+            document.getElementById('favorites-count').textContent = favorites.length;
+            document.getElementById('history-count').textContent = stateHistory.length;
+        }
+        
+        // ==================== 页面加载完成后初始化 ====================
+        document.addEventListener('DOMContentLoaded', init);
+    </script>
+</body>
+</html>
